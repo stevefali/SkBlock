@@ -209,12 +209,16 @@ public class IslandSetter {
 
                 Chest chest = setChest(new Location(world, -100, 65, -100));
                 Inventory inventory = chest.getInventory();
-                inventory.setItem(3, new ItemStack(Material.STICK, 4));
+                inventory.setItem(0, new ItemStack(Material.OAK_SAPLING, 1));
+                inventory.setItem(3, new ItemStack(Material.STICK, 2));
                 inventory.setItem(9, new ItemStack(Material.COCOA_BEANS, 1));
                 inventory.setItem(16, new ItemStack(Material.VINE, 6));
                 inventory.setItem(11, new ItemStack(Material.JUNGLE_LEAVES, 4));
                 inventory.setItem(24, new ItemStack(Material.EGG, 2));
                 inventory.setItem(13, new ItemStack(Material.GRAVEL, 4));
+                inventory.setItem(5, new ItemStack(Material.STRING, 5));
+
+                world.spawnEntity(new Location(world, -98, 65, -97), EntityType.SHEEP);
                 break;
             }
             case 4: {
@@ -224,6 +228,12 @@ public class IslandSetter {
 
                 Inventory minecartInventory = minecartChest.getInventory();
                 minecartInventory.setItem(7, new ItemStack(Material.SHORT_GRASS, 3));
+                minecartInventory.setItem(0, new ItemStack(Material.DARK_OAK_PLANKS, 3));
+                minecartInventory.setItem(1, new ItemStack(Material. RED_SAND, 4));
+                minecartInventory.setItem(11, new ItemStack(Material.DARK_OAK_SAPLING, 6));
+                minecartInventory.setItem(6, new ItemStack(Material.STRING, 1));
+                minecartInventory.setItem(15, new ItemStack(Material.WHITE_GLAZED_TERRACOTTA, 1));
+                minecartInventory.setItem(10, new ItemStack(Material.STICK, 1));
                 islandLocation = getIslandVec3(BADLANDS_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.TERRACOTTA);
                 break;

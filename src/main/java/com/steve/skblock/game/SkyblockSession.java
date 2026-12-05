@@ -17,27 +17,24 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
-import org.bukkit.entity.Hoglin;
-import org.bukkit.entity.Item;
-import org.bukkit.entity.PiglinAbstract;
-import org.bukkit.entity.Player;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockDropItemEvent;
-import org.bukkit.event.block.BlockFormEvent;
-import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.event.entity.CreatureSpawnEvent;
-import org.bukkit.event.entity.EntityBreedEvent;
-import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.entity.*;
+import org.bukkit.event.block.*;
+import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.FurnaceSmeltEvent;
+import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.world.StructureGrowEvent;
 import org.bukkit.event.world.TimeSkipEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.util.Vector;
 
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.ThreadLocalRandom;
 
+import static com.steve.skblock.game.miningspawn.MiningSpawns.NETHER_MOBS;
+import static com.steve.skblock.game.miningspawn.MiningSpawns.STANDARD_MOBS;
 import static com.steve.skblock.worlds.SkyblockWorldFactory.WORLD_NAME_PREFIX;
 
 public class SkyblockSession {
@@ -57,6 +54,16 @@ public class SkyblockSession {
     private static final Plugin plugin = JavaPlugin.getPlugin(Skblock.class);
 
     private static final String NETHER_KEY = "skyblock:sky_nether";
+
+    private static final List<Material> miningSpawnBlocks = List.of(
+            Material.GOLD_ORE,
+            Material.DEEPSLATE_GOLD_ORE,
+            Material.DEEPSLATE_DIAMOND_ORE,
+            Material.NETHER_QUARTZ_ORE,
+            Material.ANCIENT_DEBRIS,
+            Material.DIAMOND_ORE
+    );
+
 
 //    private final ShopMenu shopMenu;
 
@@ -130,6 +137,11 @@ public class SkyblockSession {
 //        if (getCurrentQuest() instanceof HarvestQuest harvestQuest && event.getBlock().getType() == harvestQuest.getMaterial()) {
 //            advanceQuest(1);
 //        }
+        Material type = event.getBlock().getType();
+
+        if (miningSpawnBlocks.contains(type)) {
+            rollMiningSpawn(type, event.getBlock().getLocation());
+        }
 
         //      TODO: Remove this!!
         if (event.getBlock().getType() == Material.ORANGE_WOOL) {
@@ -182,6 +194,12 @@ public class SkyblockSession {
 
     }
 
+    public void onMiningSpawn(EntityType entityType, int amount) {
+        if (getCurrentQuest() instanceof SpawningQuest spawningQuest && spawningQuest.getEntityTypes().contains(entityType)) {
+            advanceQuest(amount);
+        }
+    }
+
     public void onNpcInteract(NpcInteractionEvent event) {
         if (getCurrentQuest() instanceof TalkToRandyQuest) {
             event.setCancelled(true);
@@ -215,6 +233,9 @@ public class SkyblockSession {
         if (getCurrentQuest() instanceof SmeltingQuest smeltingQuest && event.getResult().getType() == smeltingQuest.getMaterial()) {
             advanceQuest(event.getResult().getAmount());
         }
+        if (getCurrentQuest() instanceof SmeltAnyQuest smeltAnyQuest && smeltAnyQuest.getMaterials().contains(event.getResult().getType())) {
+            advanceQuest(event.getResult().getAmount());
+        }
     }
 
     public void onEntityBreed(EntityBreedEvent event) {
@@ -224,7 +245,43 @@ public class SkyblockSession {
     }
 
     public void onPlayerSleep(TimeSkipEvent event) {
+        if (getCurrentQuest() instanceof SleepQuest sleepQuest) {
+            if (event.getSkipAmount() >= 1200) {
+                advanceQuest(1);
+            }
+        }
+    }
 
+    public void onCropGrow(BlockGrowEvent event) {
+        if (getCurrentQuest() instanceof GrowCropQuest growCropQuest && event.getNewState().getType() == growCropQuest.getMaterial()) {
+            advanceQuest(1);
+        }
+    }
+
+    public void onCreatureDie(EntityDeathEvent event) {
+        if (getCurrentQuest() instanceof HuntingQuest huntingQuest && huntingQuest.getEntityTypes().contains(event.getEntity().getType())) {
+            Player killer = event.getEntity().getKiller();
+            if (killer != null) {
+                advanceQuest(1);
+            }
+        }
+    }
+
+    public void onMobTamed(EntityTameEvent event) {
+        if (getCurrentQuest() instanceof TamingQuest tamingQuest && event.getEntity().getType() == tamingQuest.getEntityType()) {
+            advanceQuest(1);
+        }
+    }
+
+    public void onPlayerFish(PlayerFishEvent event) {
+        if (getCurrentQuest() instanceof FishingQuest fishingQuest) {
+            if (event.getState() == PlayerFishEvent.State.CAUGHT_FISH && event.getCaught() != null) {
+                Item caughtItem = (Item) event.getCaught();
+                if (fishingQuest.getMaterials().contains(caughtItem.getItemStack().getType())) {
+                    advanceQuest(1);
+                }
+            }
+        }
     }
 
     public void onPlayerFallInVoid(EntityDamageEvent event) {
@@ -312,7 +369,11 @@ public class SkyblockSession {
                 : " §l(" + skyblockProgress.getCurrentQuestProgress() + "/" + currentQuest.getTargetAmount() + ")";
 //        String progress = " §l(" + skyblockProgress.getCurrentQuestProgress() + "/" + currentQuest.getTargetAmount() + ")";
         bossBar.setTitle("§3§l" + currentQuest.getDescription() + progress);
-        bossBar.setProgress((double) skyblockProgress.getCurrentQuestProgress() / currentQuest.getTargetAmount());
+        double bossbarProgress = (double) skyblockProgress.getCurrentQuestProgress() / currentQuest.getTargetAmount();
+        if (bossbarProgress > 1.0) {
+            bossbarProgress = 1.0;
+        }
+        bossBar.setProgress(bossbarProgress);
     }
 
     public void hideBossBar() {
@@ -345,6 +406,62 @@ public class SkyblockSession {
     public void onUnload() {
         bossBar.removeAll();
         bossBar = null;
+    }
+
+    public void rollMiningSpawn(Material generatedBlock, Location blockLocation) {
+        int rand = ThreadLocalRandom.current().nextInt(3);
+        if (rand == 0) {
+            List<EntityType> mobList;
+            int amount = 0;
+
+            switch (generatedBlock) {
+                case GOLD_ORE: {
+                    mobList = STANDARD_MOBS;
+                    amount = 1;
+                    break;
+                }
+                case DEEPSLATE_GOLD_ORE: {
+                    mobList = STANDARD_MOBS;
+                    amount = getRand(2);
+                    break;
+                }
+                case DEEPSLATE_DIAMOND_ORE: {
+                    mobList = STANDARD_MOBS;
+                    amount = getRand(3);
+                    break;
+                }
+                case NETHER_QUARTZ_ORE: {
+                    mobList = NETHER_MOBS;
+                    amount = 1;
+                    break;
+                }
+                case ANCIENT_DEBRIS: {
+                    mobList = NETHER_MOBS;
+                    amount = getRand(4);
+                    break;
+                }
+                case DIAMOND_ORE: {
+                    mobList = STANDARD_MOBS;
+                    amount = getRand(4);
+                    break;
+                }
+                default: {
+                    return;
+                }
+            }
+
+            World world = blockLocation.getWorld();
+            EntityType entityType = mobList.get(ThreadLocalRandom.current().nextInt(mobList.size()));
+            for (int x = 0; x < amount; x++) {
+                world.spawnEntity(blockLocation.add(new Vector(0, 1, 0)), entityType);
+            }
+            onMiningSpawn(entityType, amount);
+        }
+
+    }
+
+    private int getRand(int max) {
+        return ThreadLocalRandom.current().nextInt(max) + 1;
     }
 
 }

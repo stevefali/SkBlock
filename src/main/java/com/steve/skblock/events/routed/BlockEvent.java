@@ -11,8 +11,8 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockDropItemEvent;
+import org.bukkit.event.block.BlockGrowEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.event.world.TimeSkipEvent;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
@@ -144,14 +144,13 @@ public class BlockEvent implements Listener {
         }
     }
 
-
-    // TODO: Remove this!
-    @EventHandler
-    public void onSleepNight(TimeSkipEvent event) {
-        if (event.getSkipReason() == TimeSkipEvent.SkipReason.NIGHT_SKIP) {
-            plugin.getLogger().info("Time skipped: " + event.getSkipAmount());
+    @EventHandler(ignoreCancelled = true)
+    public void onCropGrow(BlockGrowEvent event) {
+        SkyblockSession skyblockSession = sessionRegistry.getSession(event.getNewState().getWorld());
+        if (skyblockSession != null) {
+            skyblockSession.onCropGrow(event);
+            return;
         }
     }
-
 
 }

@@ -78,11 +78,13 @@ public final class Skblock extends JavaPlugin {
         pluginManager.registerEvents(new InventoryEvent(this, sessionRegistry), this);
         pluginManager.registerEvents(new MegaHudEvent(), this);
         pluginManager.registerEvents(new NpcEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new MobSpawnEvent(sessionRegistry), this);
+        pluginManager.registerEvents(new MobEvent(sessionRegistry), this);
         pluginManager.registerEvents(new ProtectServerEvents(), this);
         pluginManager.registerEvents(new FurnaceEvent(sessionRegistry), this);
         pluginManager.registerEvents(new TreeGrowEvent(sessionRegistry), this);
         pluginManager.registerEvents(new BreedingEvent(sessionRegistry), this);
+        pluginManager.registerEvents(new SleepEvent(sessionRegistry), this);
+        pluginManager.registerEvents(new FishingEvent(sessionRegistry), this);
 
 
         getServer().getMessenger().registerOutgoingPluginChannel(this, "BungeeCord");

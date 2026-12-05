@@ -204,6 +204,7 @@ quests:
       action_type: randy_speak
       dialogue:
         - 'Welcome to your very own new Desert!'
+        - 'You have a new generator type here: a Sand Generator. Give it a try!'
     next: smelt_glass
   smelt_glass:
     type: smelting
@@ -261,7 +262,7 @@ quests:
     type: talk_randy
     title: 'Just Desert'
     dialogue:
-      - "Isn't this fun? Let's keep this going!"
+      - "Isn't this fun? Let's keep it going!"
     amount: 1
     description: 'Talk to Randy'
     reward: 6
@@ -281,12 +282,35 @@ quests:
       dialogue:
         - 'Hey, look at that, a sheep!'
         - 'Now you can finally make a bed and get some rest.'
+        - 'Once again, this biome has a new generator type: Grass Block.'
     next: sleep_night
   sleep_night:
     type: sleep
     title: 'Welcome to the Jungle'
     amount: 2
     description: 'Sleep through 2 nights'
+    reward: 2
+    action: null
+    next: craft_fishing_rod
+  craft_fishing_rod:
+    type: craft
+    title: 'Welcome to the Jungle'
+    material: FISHING_ROD
+    amount: 1
+    description: 'Craft a Fishing Rod'
+    reward: 1
+    action: null
+    next: catch_fish
+  catch_fish:
+    type: fishing
+    title: 'Welcome to the Jungle'
+    material_list:
+      - COD
+      - SALMON
+      - PUFFERFISH
+      - TROPICAL_FISH
+    amount: 6
+    description: 'Catch 6 Fish'
     reward: 2
     action: null
     next: grow_jungle
@@ -299,19 +323,64 @@ quests:
       - COCOA_TREE
     amount: 24
     description: 'Grow 24 Jungle Trees'
-    reward: 3
+    reward: 4
+    action:
+      action_type: randy_speak
+      dialogue:
+        - "It's time for a new type of challenge..."
+        - 'Mob hunting!!'
+    next: hunt_hostile
+  hunt_hostile:
+    type: hunting
+    title: 'Welcome to the Jungle'
+    entity_list:
+      - SKELETON
+      - ZOMBIE
+      - CREEPER
+      - SPIDER
+      - ENDERMAN
+      - WITCH
+      - ZOMBIE_VILLAGER
+      - SLIME
+    amount: 16
+    description: 'Kill 16 Hostile Mobs'
+    reward: 4
     action: null
-    next: harvest_melon
-  harvest_melon:
-    type: harvest
+    next: craft_pumpkin_pie
+  craft_pumpkin_pie:
+    type: craft
+    title: 'Welcome to the Jungle'
+    material: PUMPKIN_PIE
+    amount: 32
+    description: 'Craft 32 Pumpkin Pie'
+    reward: 2
+    action:
+      action_type: spawn
+      message: "§6§oRandy:§r Oh look, some Ocelots! Maybe you can tame them!"
+      entity: OCELOT
+      amount: 2
+    next: tame_ocelot
+  tame_ocelot:
+    type: taming
+    title: 'Welcome to the Jungle'
+    entity: OCELOT
+    amount: 1
+    description: 'Tame an Ocelot'
+    reward: 3
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Nice work.'
+        - 'Maybe our new little friend will help keep Creepers away.'
+    next: grow_melon
+  grow_melon:
+    type: grow_crop
     title: 'Welcome to the Jungle'
     material: MELON
-    amount: 64
-    description: 'Harvest 64 Melon Slices'
-    reward: 1
+    amount: 32
+    description: 'Grow 32 Melons'
+    reward: 2
     action: null
-
-
     next: breed_sheep
   breed_sheep:
     type: breeding
@@ -321,7 +390,76 @@ quests:
     description: 'Breed 16 Sheep'
     reward: 2
     action: null
-
+    next: randy_get_badlands
+  randy_get_badlands:
+    type: talk_randy
+    title: 'Welcome to the Jungle'
+    dialogue:
+      - 'That was a lot of work you just did.'
+      - 'Time to level it up again!'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 6
+    action:
+      action_type: set_island
+      island_section: 4
+    next: travel_badlands
+  travel_badlands:
+    type: travel
+    title: 'Not a Bad Land'
+    island_section: 4
+    amount: 1
+    description: 'Go to your New Island'
+    reward: 1
+    action:
+      action_type: randy_speak
+      dialogue:
+          - 'Welcome to your Badlands Island.'
+          - 'Your new Terracotta Generator can produce gold!'
+          - 'But beware! Mining gold has a chance to spawn spawn hostile mobs.'
+    next: spawn_mining
+  spawn_mining:
+    type: spawning
+    title: 'Not a Bad Land'
+    entity_list:
+      - SKELETON
+      - ZOMBIE
+      - CREEPER
+      - SPIDER
+      - ENDERMAN
+      - WITCH
+      - ZOMBIE_VILLAGER
+      - SLIME
+      - SILVERFISH
+    amount: 3
+    description: 'Spawn 3 Mobs by Mining Gold'
+    reward: 4
+    action: null
+    next: smelt_terracotta
+  smelt_terracotta:
+    type: smelt_any
+    title: 'Not a Bad Land'
+    material_list:
+      - WHITE_GLAZED_TERRACOTTA
+      - ORANGE_GLAZED_TERRACOTTA
+      - MAGENTA_GLAZED_TERRACOTTA
+      - LIGHT_BLUE_GLAZED_TERRACOTT
+      - YELLOW_GLAZED_TERRACOTTA
+      - LIME_GLAZED_TERRACOTTA
+      - PINK_GLAZED_TERRACOTTA
+      - GRAY_GLAZED_TERRACOTTA
+      - LIGHT_GRAY_GLAZED_TERRACOTTA
+      - CYAN_GLAZED_TERRACOTTA
+      - PURPLE_GLAZED_TERRACOTTA
+      - BLUE_GLAZED_TERRACOTTA
+      - BROWN_GLAZED_TERRACOTTA
+      - GREEN_GLAZED_TERRACOTTA
+      - RED_GLAZED_TERRACOTTA
+      - BLACK_GLAZED_TERRACOTTA
+    amount: 128
+    description: 'Smelt 128 Glazed Terracotta'
+    reward: 2
+    action: null
 
     next: all_done
   all_done:

@@ -1,28 +1,24 @@
 package com.steve.skblock.events.routed;
 
-
 import com.steve.skblock.game.SessionRegistry;
 import com.steve.skblock.game.SkyblockSession;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.player.PlayerFishEvent;
 
-public class MobSpawnEvent implements Listener {
+public class FishingEvent implements Listener {
 
     private final SessionRegistry sessionRegistry;
 
-
-    public MobSpawnEvent(SessionRegistry sessionRegistry) {
+    public FishingEvent(SessionRegistry sessionRegistry) {
         this.sessionRegistry = sessionRegistry;
     }
 
     @EventHandler(ignoreCancelled = true)
-    public void onCreatureSpawn(CreatureSpawnEvent event) {
-
-        SkyblockSession skyblockSession = sessionRegistry.getSession(event.getEntity().getWorld());
+    public void onFishing(PlayerFishEvent event) {
+        SkyblockSession skyblockSession = sessionRegistry.getSession(event.getPlayer().getWorld());
         if (skyblockSession != null) {
-            skyblockSession.onCreatureSpawn(event);
-            return;
+            skyblockSession.onPlayerFish(event);
         }
 
     }

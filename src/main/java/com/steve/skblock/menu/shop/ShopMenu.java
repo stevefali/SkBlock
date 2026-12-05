@@ -38,7 +38,14 @@ public class ShopMenu extends InventoryMenu {
             new ShopItem(14, new ItemStack(Material.PUMPKIN_SEEDS, 1), new ItemStack(Material.IRON_INGOT, 32), GeneratorType.GRASS_BLOCK),
             new ShopItem(15, new ItemStack(Material.CHICKEN_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.GRASS_BLOCK),
             new ShopItem(16, new ItemStack(Material.MELON_SEEDS, 1), new ItemStack(Material.IRON_INGOT, 32), GeneratorType.GRASS_BLOCK),
-            new ShopItem(17, new ItemStack(Material.GRAVEL, 16), new ItemStack(Material.COBBLESTONE, 32), GeneratorType.GRASS_BLOCK)
+            new ShopItem(17, new ItemStack(Material.GRAVEL, 1), new ItemStack(Material.COBBLESTONE, 32), GeneratorType.GRASS_BLOCK),
+            new ShopItem(19, new ItemStack(Material.JUNGLE_SAPLING, 1), new ItemStack(Material.SPRUCE_LOG, 64), GeneratorType.GRASS_BLOCK),
+            new ShopItem(20, new ItemStack(Material.SHEEP_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.GRASS_BLOCK),
+            new ShopItem(21, new ItemStack(Material.OCELOT_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.GRASS_BLOCK),
+
+            new ShopItem(22, new ItemStack(Material.DARK_OAK_SAPLING, 1), new ItemStack(Material.JUNGLE_LOG, 64), GeneratorType.TERRACOTTA),
+            new ShopItem(23, new ItemStack(Material.SPIDER_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.TERRACOTTA),
+            new ShopItem(24, new ItemStack(Material.SPAWNER, 1), new ItemStack(Material.GOLD_BLOCK, 16), GeneratorType.TERRACOTTA)
 
 
 //            new ShopItem(1, new ItemStack(Material.GOLD_INGOT, 8), new ItemStack(Material.IRON_INGOT, 1), GeneratorType.TERRACOTTA),
@@ -46,7 +53,7 @@ public class ShopMenu extends InventoryMenu {
     );
 
     private final MenuItem backButton = new MenuItem(
-            26,
+            36,
             Material.BARRIER,
             "Exit",
             List.of(),

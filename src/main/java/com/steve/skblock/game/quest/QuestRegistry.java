@@ -32,12 +32,15 @@ public class QuestRegistry {
     private static final String DIALOGUE_KEY = "dialogue";
     private static final String TREE_TYPES_KEY = "tree_types";
     private static final String ENTITY_KEY = "entity";
+    private static final String ENTITY_LIST_KEY = "entity_list";
+    private static final String MATERIAL_LIST_KEY = "material_list";
     private static final String ACTION_MATERIAL_KEY = "action_material";
     private static final String MATERIAL_QUANTITY_KEY = "material_quantity";
     private static final String ACTION_KEY = "action";
     private static final String ACTION_TYPE_KEY = "action_type";
     private static final String ISLAND_SECTION_KEY = "island_section";
     private static final String CUSTOM_ACTION_NAME_KEY = "custom_action_name";
+    private static final String MESSAGE_KEY = "message";
 
     private static final String CUSTOM_ACTIONS_CLASSES_PATH = "com.steve.skblock.game.quest.type.action.custom.";
 
@@ -200,6 +203,78 @@ public class QuestRegistry {
                         section.getString(NEXT_KEY)
                 )
         );
+        questTypeFactories.put(
+                "grow_crop", (id, section) -> new GrowCropQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        Material.getMaterial(section.getString(MATERIAL_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "hunting", (id, section) -> new HuntingQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        buildEntityTypeList(section.getStringList(ENTITY_LIST_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "taming", (id, section) -> new TamingQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        EntityType.valueOf(section.getString(ENTITY_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "spawning", (id, section) -> new SpawningQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        buildEntityTypeList(section.getStringList(ENTITY_LIST_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "smelt_any", (id, section) -> new SmeltAnyQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        buildMaterialList(section.getStringList(MATERIAL_LIST_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "fishing", (id, section) -> new FishingQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        buildMaterialList(section.getStringList(MATERIAL_LIST_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
 
         plugin.getLogger().info("Skyblock quest types registered");
     }
@@ -228,6 +303,13 @@ public class QuestRegistry {
         );
         actionTypeFactories.put(
                 "empty", section -> new EmptyAction()
+        );
+        actionTypeFactories.put(
+                "spawn", section -> new SpawnAction(
+                        section.getString(MESSAGE_KEY),
+                        EntityType.valueOf(section.getString(ENTITY_KEY)),
+                        section.getInt(AMOUNT_KEY)
+                )
         );
 
         plugin.getLogger().info("Skyblock quest action types registered");
@@ -276,6 +358,14 @@ public class QuestRegistry {
 
     private List<TreeType> buildTreeTypeList(List<String> treeNames) {
         return treeNames.stream().map(TreeType::valueOf).toList();
+    }
+
+    private List<EntityType> buildEntityTypeList(List<String> entityNames) {
+        return entityNames.stream().map(EntityType::valueOf).toList();
+    }
+
+    private List<Material> buildMaterialList(List<String> materialNames) {
+        return materialNames.stream().map(Material::getMaterial).toList();
     }
 
     public List<String> getAllQuestIds() {

@@ -131,7 +131,7 @@ public class SkyblockSidebar {
     }
 
     public static void setQuestLine(UUID playerId, String questTitle) {
-        hudService.setSidebarLine(playerId, QUEST_INDEX, SidebarLine.leftSideOnly("Quest: §e§l" + questTitle));
+        hudService.setSidebarLine(playerId, QUEST_INDEX, SidebarLine.leftSideOnly("§e§l" + questTitle));
     }
 
     public static void setQuestDescriptionLine(UUID playerId, String description) {
