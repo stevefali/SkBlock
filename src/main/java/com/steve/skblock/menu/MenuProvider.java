@@ -109,7 +109,7 @@ public class MenuProvider {
                     Player player = (Player) event.getWhoClicked();
                     World world = player.getWorld();
                     SkyblockSession session = sessionRegistry.getSession(world);
-                    ShopMenu shopMenu = new ShopMenu(9 * 5, session, player);
+                    ShopMenu shopMenu = new ShopMenu(9 * 6, session, player);
                     player.openInventory(shopMenu.getInventory());
                 }
         );

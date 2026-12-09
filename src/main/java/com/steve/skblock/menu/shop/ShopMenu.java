@@ -45,11 +45,17 @@ public class ShopMenu extends InventoryMenu {
 
             new ShopItem(22, new ItemStack(Material.DARK_OAK_SAPLING, 1), new ItemStack(Material.JUNGLE_LOG, 64), GeneratorType.TERRACOTTA),
             new ShopItem(23, new ItemStack(Material.SPIDER_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.TERRACOTTA),
-            new ShopItem(24, new ItemStack(Material.SPAWNER, 1), new ItemStack(Material.GOLD_BLOCK, 16), GeneratorType.TERRACOTTA)
+            new ShopItem(24, new ItemStack(Material.ENCHANTED_GOLDEN_APPLE, 1), new ItemStack(Material.GOLD_BLOCK, 16), GeneratorType.TERRACOTTA),
+            new ShopItem(25, new ItemStack(Material.COBWEB, 4), new ItemStack(Material.DARK_OAK_LOG, 12), GeneratorType.TERRACOTTA),
+
+            new ShopItem(26, new ItemStack(Material.ACACIA_SAPLING, 1), new ItemStack(Material.DARK_OAK_LOG, 64), GeneratorType.DEEPSLATE),
+            new ShopItem(28, new ItemStack(Material.COW_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.DEEPSLATE),
+            new ShopItem(29, new ItemStack(Material.LLAMA_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.DEEPSLATE),
+            new ShopItem(30, new ItemStack(Material.ARMADILLO_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.DEEPSLATE),
+            new ShopItem(31, new ItemStack(Material.SADDLE, 1), new ItemStack(Material.GOLD_INGOT, 64), GeneratorType.DEEPSLATE),
+            new ShopItem(32, new ItemStack(Material.POINTED_DRIPSTONE, 1), new ItemStack(Material.ACACIA_LOG, 64), GeneratorType.DEEPSLATE)
 
 
-//            new ShopItem(1, new ItemStack(Material.GOLD_INGOT, 8), new ItemStack(Material.IRON_INGOT, 1), GeneratorType.TERRACOTTA),
-//            new ShopItem(2, new ItemStack(Material.LAVA_BUCKET, 1), new ItemStack(Material.IRON_INGOT, 2), GeneratorType.DEEPSLATE)
     );
 
     private final MenuItem backButton = new MenuItem(

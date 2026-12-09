@@ -32,7 +32,7 @@ public class RandySpeakAction implements QuestRewardAction {
             Bukkit.getScheduler().runTaskLater(
                     plugin, () -> {
                         player.sendMessage("§6§oRandy:§r [" + lineNumber + "/" + lines.size() + "] " + lines.get(lineNumber - 1));
-                    }, 30L * lineNumber
+                    }, 50L * lineNumber
             );
         }
     }

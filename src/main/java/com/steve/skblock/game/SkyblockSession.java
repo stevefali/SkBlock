@@ -10,10 +10,13 @@ import com.steve.skblock.game.quest.type.*;
 import com.steve.skblock.sidebar.SkyblockSidebar;
 import com.steve.skblock.util.NameFormatter;
 import com.steve.skblock.util.TitlesUtils;
+import net.minecraft.core.Vec3i;
 import org.apache.commons.lang3.StringUtils;
 import org.bukkit.*;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
+import org.bukkit.block.BlockState;
+import org.bukkit.block.data.Levelled;
 import org.bukkit.boss.BarColor;
 import org.bukkit.boss.BarStyle;
 import org.bukkit.boss.BossBar;
@@ -29,7 +32,9 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
 
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -63,6 +68,8 @@ public class SkyblockSession {
             Material.ANCIENT_DEBRIS,
             Material.DIAMOND_ORE
     );
+
+    private static final Set<Vec3i> vehicleQuestBlocks = new HashSet<>();
 
 
 //    private final ShopMenu shopMenu;
@@ -284,6 +291,31 @@ public class SkyblockSession {
         }
     }
 
+    public void onVehicleChangeBlock(Vehicle vehicle, Vec3i position) {
+        if (getCurrentQuest() instanceof VehicleTravelQuest vehicleTravelQuest && vehicle.getType() == vehicleTravelQuest.getVehicle()) {
+            if (vehicleQuestBlocks.contains(position)) {
+                return;
+            }
+            vehicleQuestBlocks.add(position);
+            advanceQuest(1);
+        }
+    }
+
+    public void onCauldronLevelChange(CauldronLevelChangeEvent event) {
+        if (getCurrentQuest() instanceof CauldronFillQuest cauldronFillQuest) {
+            if (event.getReason() != CauldronLevelChangeEvent.ChangeReason.NATURAL_FILL) {
+                return;
+            }
+            BlockState blockState = event.getNewState();
+            if (blockState.getBlockData() instanceof Levelled levelled && levelled.getLevel() < levelled.getMaximumLevel()) {
+                return;
+            }
+            if (blockState.getType() == cauldronFillQuest.getMaterial()) {
+                advanceQuest(1);
+            }
+        }
+    }
+
     public void onPlayerFallInVoid(EntityDamageEvent event) {
         event.setCancelled(true);
         Location respawn = getPlayer().getRespawnLocation();
@@ -345,6 +377,9 @@ public class SkyblockSession {
                 player.sendMessage(currentQuest.getRewardMessage());
             }
         }
+        if (currentQuest instanceof VehicleTravelQuest) {
+            vehicleQuestBlocks.clear();
+        }
 
         Bukkit.getScheduler().runTaskLater(
                 plugin, () -> {
@@ -369,8 +404,9 @@ public class SkyblockSession {
                 : " §l(" + skyblockProgress.getCurrentQuestProgress() + "/" + currentQuest.getTargetAmount() + ")";
 //        String progress = " §l(" + skyblockProgress.getCurrentQuestProgress() + "/" + currentQuest.getTargetAmount() + ")";
         bossBar.setTitle("§3§l" + currentQuest.getDescription() + progress);
+
         double bossbarProgress = (double) skyblockProgress.getCurrentQuestProgress() / currentQuest.getTargetAmount();
-        if (bossbarProgress > 1.0) {
+        if (bossbarProgress > 1.0 || getCurrentQuest() instanceof QuestlineCompletedQuest) {
             bossbarProgress = 1.0;
         }
         bossBar.setProgress(bossbarProgress);

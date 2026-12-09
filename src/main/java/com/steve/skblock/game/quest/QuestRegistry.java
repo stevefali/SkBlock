@@ -275,6 +275,30 @@ public class QuestRegistry {
                         section.getString(NEXT_KEY)
                 )
         );
+        questTypeFactories.put(
+                "vehicle_travel", (id, section) -> new VehicleTravelQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        EntityType.valueOf(section.getString(ENTITY_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "cauldron_fill", (id, section) -> new CauldronFillQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        Material.getMaterial(section.getString(MATERIAL_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
 
         plugin.getLogger().info("Skyblock quest types registered");
     }

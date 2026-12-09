@@ -153,4 +153,37 @@ public class BlockEvent implements Listener {
         }
     }
 
+
+    // TODO: Remove this!
+//    @EventHandler(ignoreCancelled = true)
+//    public void onCauldron(CauldronLevelChangeEvent event) {
+//        CauldronLevelChangeEvent.ChangeReason reason = event.getReason();
+//
+//        BlockState state = event.getNewState();
+//
+//        BlockData blockData = event.getNewState().getBlockData();
+//        if (blockData instanceof Levelled levelled) {
+//            System.out.println("Level: " + levelled.getLevel() + " max: " + levelled.getMaximumLevel() + " material: " + levelled.getMaterial().name());
+//
+//        }
+//
+//        System.out.println("Cauldron Type: " + state.getType().name() + ", reason: " + reason.name());
+//
+//    }
+
+//    public void onMinecartTravel(VehicleMoveEvent event) {
+//        if (event.getFrom().getBlockX() == event.getTo().getBlockX() && event.getFrom().getBlockZ() == event.getTo().getBlockZ()) {
+//            return;
+//        }
+////        if (!event.getFrom().toVector().toVector3i().equals(event.getTo().toVector().toVector3i())) {
+//            plugin.getLogger().info("Minecart travel: " + event.getVehicle().getType().toString() + ", From: " + getLocationString(event.getFrom())
+//                    + " To: " + getLocationString(event.getTo()) + " Players: " + event.getVehicle().getPassengers().size());
+////        }
+//    }
+//    private String getLocationString(Location location) {
+//        return location.getBlockX() + "," + location.getBlockY() + "," + location.getBlockZ();
+//    }
+//    @EventHandler
+//    public void onHorseRide(EntityMountEvent)
+
 }

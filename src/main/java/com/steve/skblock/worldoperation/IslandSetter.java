@@ -227,23 +227,41 @@ public class IslandSetter {
                 StorageMinecart minecartChest = (StorageMinecart) world.spawnEntity(location, EntityType.CHEST_MINECART);
 
                 Inventory minecartInventory = minecartChest.getInventory();
-                minecartInventory.setItem(7, new ItemStack(Material.SHORT_GRASS, 3));
+                minecartInventory.setItem(7, new ItemStack(Material.COBWEB, 1));
                 minecartInventory.setItem(0, new ItemStack(Material.DARK_OAK_PLANKS, 3));
-                minecartInventory.setItem(1, new ItemStack(Material. RED_SAND, 4));
+                minecartInventory.setItem(3, new ItemStack(Material.OAK_SAPLING, 1));
+                minecartInventory.setItem(1, new ItemStack(Material.RED_SAND, 11));
                 minecartInventory.setItem(11, new ItemStack(Material.DARK_OAK_SAPLING, 6));
                 minecartInventory.setItem(6, new ItemStack(Material.STRING, 1));
                 minecartInventory.setItem(15, new ItemStack(Material.WHITE_GLAZED_TERRACOTTA, 1));
-                minecartInventory.setItem(10, new ItemStack(Material.STICK, 1));
+                minecartInventory.setItem(10, new ItemStack(Material.DEAD_BUSH, 3));
                 islandLocation = getIslandVec3(BADLANDS_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.TERRACOTTA);
                 break;
             }
             case 5: {
                 islandName = "Savanna";
-                Location location = new Location(world, -103, 67, 99);
-                world.spawnEntity(location, EntityType.BEE);
+                Location beeLocation = new Location(world, -103, 67, 99);
+                world.spawnEntity(beeLocation, EntityType.BEE);
+                world.spawnEntity(beeLocation, EntityType.BEE);
                 islandLocation = getIslandVec3(SAVANNA_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.DEEPSLATE);
+
+                Chest chest = setChest(new Location(world, -101, 65, 101));
+                Inventory inventory = chest.getInventory();
+                inventory.setItem(1, new ItemStack(Material.ACACIA_SAPLING, 1));
+                inventory.setItem(2, new ItemStack(Material.SADDLE, 1));
+                inventory.setItem(5, new ItemStack(Material.ACACIA_SAPLING, 2));
+                inventory.setItem(6, new ItemStack(Material.SUGAR_CANE, 1));
+                inventory.setItem(9, new ItemStack(Material.STICK, 2));
+                inventory.setItem(10, new ItemStack(Material.GRASS_BLOCK, 1));
+                inventory.setItem(11, new ItemStack(Material.LEATHER, 1));
+                inventory.setItem(16, new ItemStack(Material.DANDELION, 2));
+                inventory.setItem(18, new ItemStack(Material.MUSIC_DISC_CAT, 1));
+                inventory.setItem(19, new ItemStack(Material.TALL_GRASS, 2));
+                inventory.setItem(21, new ItemStack(Material.POINTED_DRIPSTONE, 1));
+                inventory.setItem(26, new ItemStack(Material.LLAMA_SPAWN_EGG, 1));
+
                 break;
             }
 

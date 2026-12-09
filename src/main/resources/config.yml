@@ -414,9 +414,9 @@ quests:
     action:
       action_type: randy_speak
       dialogue:
-          - 'Welcome to your Badlands Island.'
-          - 'Your new Terracotta Generator can produce gold!'
-          - 'But beware! Mining gold has a chance to spawn spawn hostile mobs.'
+        - 'Welcome to your Badlands Island.'
+        - 'Your new Terracotta Generator can produce gold!'
+        - 'But beware! Mining gold has a chance to spawn hostile mobs.'
     next: spawn_mining
   spawn_mining:
     type: spawning
@@ -443,7 +443,7 @@ quests:
       - WHITE_GLAZED_TERRACOTTA
       - ORANGE_GLAZED_TERRACOTTA
       - MAGENTA_GLAZED_TERRACOTTA
-      - LIGHT_BLUE_GLAZED_TERRACOTT
+      - LIGHT_BLUE_GLAZED_TERRACOTTA
       - YELLOW_GLAZED_TERRACOTTA
       - LIME_GLAZED_TERRACOTTA
       - PINK_GLAZED_TERRACOTTA
@@ -460,6 +460,289 @@ quests:
     description: 'Smelt 128 Glazed Terracotta'
     reward: 2
     action: null
+    next: craft_gold_ingot
+  craft_gold_ingot:
+    type: craft
+    title: 'Not a Bad Land'
+    material: GOLD_INGOT
+    amount: 32
+    description: 'Craft 32 Gold Ingot'
+    reward: 3
+    action: null
+    next: grow_dark_oak
+  grow_dark_oak:
+    type: grow_tree
+    title: 'Not a Bad Land'
+    tree_types:
+      - DARK_OAK
+    amount: 8
+    description: 'Grow 8 Dark Oak Trees'
+    reward: 3
+    action: null
+    next: hunt_spiders
+  hunt_spiders:
+    type: hunting
+    title: 'Not a Bad Land'
+    entity_list:
+      - SPIDER
+    amount: 10
+    description: 'Kill 10 Spiders'
+    reward: 3
+    action: null
+    next: craft_golden_apple
+  craft_golden_apple:
+    type: craft
+    title: 'Not a Bad Land'
+    material: GOLD_INGOT
+    amount: 5
+    description: 'Craft 5 Golden Apples'
+    reward: 4
+    action: null
+    next: randy_talk_rail
+  randy_talk_rail:
+    type: talk_randy
+    title: "Let's Get Moving"
+    dialogue:
+      - "Good job! You're making great progress."
+      - "I think it's time to start working on a better way to get around all these islands."
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 6
+    action:
+      action_type: empty
+    next: craft_powered_rail
+  craft_powered_rail:
+    type: craft
+    title: "Let's Get Moving"
+    material: POWERED_RAIL
+    amount: 32
+    description: 'Craft 32 Powered Rail'
+    reward: 3
+    action: null
+    next: travel_minecart
+  travel_minecart:
+    type: vehicle_travel
+    title: "Let's Get Moving"
+    entity: MINECART
+    amount: 300
+    description: 'Travel 400 Blocks by Rail'
+    reward: 4
+    action: null
+    next: randy_give_saddle
+  randy_give_saddle:
+    type: talk_randy
+    title: "Let's Get Moving"
+    dialogue:
+      - 'Wonderful! That rail system should come in handy.'
+      - 'You know another great way of getting around? Horses!'
+      - 'A couple of spawn eggs should get you going.'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 2
+    action:
+      action_type: give_item
+      action_material: HORSE_SPAWN_EGG
+      material_quantity: 2
+    next: tame_horse
+  tame_horse:
+    type: taming
+    title: "Let's Get Moving"
+    entity: HORSE
+    amount: 1
+    description: 'Tame a Horse'
+    reward: 2
+    action:
+      action_type: give_item
+      action_material: SADDLE
+      material_quantity: 1
+    next: randy_get_savanna
+  randy_get_savanna:
+    type: talk_randy
+    title: "Let's Get Moving"
+    dialogue:
+      - 'Now you can get around a lot faster.'
+      - "You've earned another island. Go check it out!"
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 6
+    action:
+      action_type: set_island
+      island_section: 5
+    next: travel_savanna
+  travel_savanna:
+    type: travel
+    title: 'A Special Acacia-n'
+    island_section: 5
+    amount: 1
+    description: 'Go to your New Island'
+    reward: 1
+    action:
+      action_type: randy_speak
+      dialogue:
+        - "You've made it to the Savanna Island."
+        - 'This should be a fun one!'
+        - 'Generators here make Deepslate. And...'
+        - 'You can finally mine Diamonds!! Such an occasion calls for some music!'
+    next: craft_jukebox
+  craft_jukebox:
+    type: craft
+    title: 'A Special Acacia-n'
+    material: JUKEBOX
+    amount: 1
+    description: 'Craft a Jukebox'
+    reward: 2
+    action:
+      action_type: give_item
+      action_material: MUSIC_DISC_OTHERSIDE
+      material_quantity: 1
+    next: grow_acacia
+  grow_acacia:
+    type: grow_tree
+    title: 'A Special Acacia-n'
+    tree_types:
+      - ACACIA
+    amount: 24
+    description: 'Grow 24 Acacia Trees'
+    reward: 3
+    action: null
+    next: harvest_diamonds
+  harvest_diamonds:
+    type: harvest
+    title: 'A Special Acacia-n'
+    material: DIAMOND
+    amount: 12
+    description: 'Mine 12 Diamonds'
+    reward: 4
+    action: null
+    next: randy_explain_lava
+  randy_explain_lava:
+    type: talk_randy
+    title: 'A Special Acacia-n'
+    dialogue:
+      - 'You know what this means, right?...'
+      - 'We can enchant things now!!'
+      - "To make an Enchanting Table, you're going to need some Obsidian..."
+      - 'So, it would be nice to have a reliable source of lava.'
+      - 'Did you know you can fill a Cauldron with lava using Pointed Dripstone that has lava above it?'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 1
+    action:
+      action_type: empty
+    next: create_lava
+  create_lava:
+    type: cauldron_fill
+    title: 'A Special Acacia-n'
+    material: LAVA_CAULDRON
+    amount: 1
+    description: 'Make Lava in a Cauldron'
+    reward: 3
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'And just like that, you have renewable Lava!'
+        - 'Now you can make all the Obsidian you want.'
+    next: craft_enchanting_table
+  craft_enchanting_table:
+    type: craft
+    title: 'A Special Acacia-n'
+    material: ENCHANTING_TABLE
+    amount: 1
+    description: 'Craft an Enchanting Table'
+    reward: 3
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Excellent! Now you should give your new Enchanting Table an upgrade.'
+    next: randy_give_cow
+  randy_give_cow:
+    type: talk_randy
+    title: 'A Special Acacia-n'
+    dialogue:
+      - "Let's get to work on breeding cows for leather."
+      - "Here's one spawn egg. You'll have to find a second cow on your own."
+      - 'Try making an open area of grass blocks where they can spawn.'
+      - 'If not, I can always sell you more spawn eggs in the Skyblock Shop.'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 1
+    action:
+      action_type: give_item
+      action_material: COW_SPAWN_EGG
+      material_quantity: 1
+    next: breed_cow
+  breed_cow:
+    type: breeding
+    title: 'A Special Acacia-n'
+    entity: COW
+    amount: 24
+    description: 'Breed 24 Cows'
+    reward: 4
+    action: null
+    next: craft_bookshelf
+  craft_bookshelf:
+    type: craft
+    title: 'A Special Acacia-n'
+    material: BOOKSHELF
+    amount: 30
+    description: 'Craft 30 Bookshelves'
+    reward: 6
+    action: null
+    next: randy_give_wheat
+  randy_give_wheat:
+    type: talk_randy
+    title: 'A Special Acacia-n'
+    dialogue:
+      - 'That was a lot of work.'
+      - 'I think we should work on something fun...'
+      - 'Llamas are fun!'
+      - 'But they like to eat hay...'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 1
+    action:
+      action_type: give_item
+      action_material: WHEAT
+      material_quantity: 27
+    next: craft_hay
+  craft_hay:
+    type: craft
+    title: 'Hay Day'
+    material: HAY_BLOCK
+    amount: 32
+    description: 'Craft 32 Hay Bales'
+    reward: 4
+    action: null
+    next: craft_lead
+  craft_lead:
+    type: craft
+    title: 'Hay Day'
+    material: LEAD
+    amount: 3
+    description: 'Craft 3 Leads'
+    reward: 3
+    action: null
+    next: randy_give_llama
+  randy_give_llama:
+    type: talk_randy
+    title: 'Hay Day'
+    dialogue:
+      - 'What do you know?! A couple of Llamas just spawned!'
+      - 'Now you can breed them.'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 1
+    action:
+      action_type: spawn
+      message: null
+      entity: LLAMA
+      amount: 2
+
+
+
+
+
+
 
     next: all_done
   all_done:
