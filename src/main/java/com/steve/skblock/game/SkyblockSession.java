@@ -338,10 +338,6 @@ public class SkyblockSession {
         }
     }
 
-    public void onEntityDamageEntity(EntityDamageByEntityEvent event) {
-
-    }
-
     public void onPlayerFallInVoid(EntityDamageEvent event) {
         event.setCancelled(true);
         Location respawn = getPlayer().getRespawnLocation();

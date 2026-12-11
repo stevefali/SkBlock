@@ -76,7 +76,7 @@ public final class Skblock extends JavaPlugin {
         pluginManager.registerEvents(new MegaHudEvent(), this);
         pluginManager.registerEvents(new NpcEvent(sessionRegistry), this);
         pluginManager.registerEvents(new MobEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new ProtectServerEvents(sessionRegistry), this);
+        pluginManager.registerEvents(new ProtectServerEvents(), this);
         pluginManager.registerEvents(new MiscQuestEvents(sessionRegistry), this);
 
 
