@@ -1,7 +1,8 @@
-package com.steve.skblock.events.unrouted;
+package com.steve.skblock.events.routed;
 
 
 import com.steve.skblock.Skblock;
+import com.steve.skblock.game.SessionRegistry;
 import com.steve.skblock.game.SkyblockSession;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -24,6 +25,12 @@ import static com.steve.skblock.Skblock.SKYBLOCK_LOBBY_NAME;
 public class ProtectServerEvents implements Listener {
 
     private static final String ADMIN_PERMISSION = "skyblock.admin";
+
+    private final SessionRegistry sessionRegistry;
+
+    public ProtectServerEvents(SessionRegistry sessionRegistry) {
+        this.sessionRegistry = sessionRegistry;
+    }
 
 
     @EventHandler(ignoreCancelled = true)
@@ -57,6 +64,12 @@ public class ProtectServerEvents implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onDamageEntity(EntityDamageByEntityEvent event) {
+        SkyblockSession skyblockSession = sessionRegistry.getSession(event.getDamager().getWorld());
+        if (skyblockSession != null) {
+            skyblockSession.onEntityDamageEntity(event);
+            return;
+        }
+
         if (!isEntityProtected(event.getEntity())) {
             return;
         }

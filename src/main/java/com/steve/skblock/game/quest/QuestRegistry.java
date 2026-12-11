@@ -299,6 +299,41 @@ public class QuestRegistry {
                         section.getString(NEXT_KEY)
                 )
         );
+        questTypeFactories.put(
+                "piglin_barter", (id, section) -> new PiglinBarterAnyQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "mob_drop", (id, section) -> new MobDropsQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        buildMaterialList(section.getStringList(MATERIAL_LIST_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "smithing", (id, section) -> new SmithingQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        Material.getMaterial(section.getString(MATERIAL_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
 
         plugin.getLogger().info("Skyblock quest types registered");
     }

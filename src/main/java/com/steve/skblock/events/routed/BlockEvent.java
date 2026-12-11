@@ -156,6 +156,9 @@ public class BlockEvent implements Listener {
 
     // TODO: Remove this!
 //    @EventHandler(ignoreCancelled = true)
+//    public void onPiglinTrade(PiglinBarterEvent event) {
+//        System.out.println("Piglin Barter!");
+//    }
 //    public void onCauldron(CauldronLevelChangeEvent event) {
 //        CauldronLevelChangeEvent.ChangeReason reason = event.getReason();
 //

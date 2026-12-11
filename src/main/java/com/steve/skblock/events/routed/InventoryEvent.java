@@ -10,6 +10,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.inventory.CraftItemEvent;
 import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.SmithItemEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -58,7 +59,6 @@ public class InventoryEvent implements Listener {
     }
 
 
-    // TODO: Move this?
     @EventHandler(ignoreCancelled = true)
     public void onItemCrafted(CraftItemEvent event) {
         if (!(event.getWhoClicked() instanceof Player player)) {
@@ -76,6 +76,17 @@ public class InventoryEvent implements Listener {
                     skyblockSession.onItemCrafted(new ItemStack(itemType, craftedAmount));
                 }
             });
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onSmithItem(SmithItemEvent event) {
+        if (!(event.getWhoClicked() instanceof Player player)) {
+            return;
+        }
+        SkyblockSession skyblockSession = sessionRegistry.getSession(player.getWorld());
+        if (skyblockSession != null) {
+            skyblockSession.onItemSmithed(event);
         }
     }
 

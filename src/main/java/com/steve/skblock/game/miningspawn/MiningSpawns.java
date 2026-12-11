@@ -26,7 +26,8 @@ public class MiningSpawns {
             EntityType.PIGLIN,
             EntityType.HOGLIN,
             EntityType.WITHER_SKELETON,
-            EntityType.MAGMA_CUBE
+            EntityType.MAGMA_CUBE,
+            EntityType.BLAZE
     );
 
 }

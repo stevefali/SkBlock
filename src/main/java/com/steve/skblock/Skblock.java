@@ -32,7 +32,6 @@ public final class Skblock extends JavaPlugin {
 
 
     private PlayerEvent playerEvent;
-    private BlockGeneratorEvent cobbleGenerationEvent;
     private BlockEvent blockEvent;
     private PortalEvents portalEvents;
 
@@ -64,14 +63,12 @@ public final class Skblock extends JavaPlugin {
         SkyblockSidebar.register(megaHudService);
 
         playerEvent = new PlayerEvent(this, lobbySpawn, sessionRegistry);
-        cobbleGenerationEvent = new BlockGeneratorEvent(this, sessionRegistry);
         blockEvent = new BlockEvent(this, sessionRegistry);
         portalEvents = new PortalEvents(this);
 
 
         PluginManager pluginManager = getServer().getPluginManager();
         pluginManager.registerEvents(playerEvent, this);
-        pluginManager.registerEvents(cobbleGenerationEvent, this);
         pluginManager.registerEvents(blockEvent, this);
         pluginManager.registerEvents(portalEvents, this);
         pluginManager.registerEvents(new WorldEvent(this, sessionRegistry), this);
@@ -79,14 +76,8 @@ public final class Skblock extends JavaPlugin {
         pluginManager.registerEvents(new MegaHudEvent(), this);
         pluginManager.registerEvents(new NpcEvent(sessionRegistry), this);
         pluginManager.registerEvents(new MobEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new ProtectServerEvents(), this);
-        pluginManager.registerEvents(new FurnaceEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new TreeGrowEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new BreedingEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new SleepEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new FishingEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new PassengerEvent(sessionRegistry), this);
-        pluginManager.registerEvents(new CauldronEvent(sessionRegistry), this);
+        pluginManager.registerEvents(new ProtectServerEvents(sessionRegistry), this);
+        pluginManager.registerEvents(new MiscQuestEvents(sessionRegistry), this);
 
 
         getServer().getMessenger().registerOutgoingPluginChannel(this, "BungeeCord");

@@ -53,13 +53,22 @@ public class ShopMenu extends InventoryMenu {
             new ShopItem(29, new ItemStack(Material.LLAMA_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.DEEPSLATE),
             new ShopItem(30, new ItemStack(Material.ARMADILLO_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.DEEPSLATE),
             new ShopItem(31, new ItemStack(Material.SADDLE, 1), new ItemStack(Material.GOLD_INGOT, 64), GeneratorType.DEEPSLATE),
-            new ShopItem(32, new ItemStack(Material.POINTED_DRIPSTONE, 1), new ItemStack(Material.ACACIA_LOG, 64), GeneratorType.DEEPSLATE)
+            new ShopItem(32, new ItemStack(Material.POINTED_DRIPSTONE, 1), new ItemStack(Material.ACACIA_LOG, 64), GeneratorType.DEEPSLATE),
+
+            new ShopItem(33, new ItemStack(Material.WARPED_FUNGUS, 1), new ItemStack(Material.ACACIA_LOG, 64), GeneratorType.NETHERRACK),
+            new ShopItem(34, new ItemStack(Material.CRIMSON_FUNGUS, 1), new ItemStack(Material.ACACIA_LOG, 64), GeneratorType.NETHERRACK),
+            new ShopItem(35, new ItemStack(Material.NETHER_WART, 1), new ItemStack(Material.GOLD_INGOT, 16), GeneratorType.NETHERRACK),
+            new ShopItem(37, new ItemStack(Material.BLAZE_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.NETHERRACK),
+            new ShopItem(38, new ItemStack(Material.STRIDER_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.NETHERRACK),
+            new ShopItem(39, new ItemStack(Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 1), new ItemStack(Material.DIAMOND_BLOCK, 1), GeneratorType.NETHERRACK),
+            new ShopItem(40, new ItemStack(Material.WARPED_NYLIUM, 1), new ItemStack(Material.GOLD_INGOT, 1), GeneratorType.NETHERRACK),
+            new ShopItem(41, new ItemStack(Material.CRIMSON_NYLIUM, 1), new ItemStack(Material.GOLD_INGOT, 1), GeneratorType.NETHERRACK)
 
 
     );
 
     private final MenuItem backButton = new MenuItem(
-            36,
+            45,
             Material.BARRIER,
             "Exit",
             List.of(),

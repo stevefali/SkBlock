@@ -24,6 +24,7 @@ import org.bukkit.entity.*;
 import org.bukkit.event.block.*;
 import org.bukkit.event.entity.*;
 import org.bukkit.event.inventory.FurnaceSmeltEvent;
+import org.bukkit.event.inventory.SmithItemEvent;
 import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.world.StructureGrowEvent;
 import org.bukkit.event.world.TimeSkipEvent;
@@ -65,6 +66,7 @@ public class SkyblockSession {
             Material.DEEPSLATE_GOLD_ORE,
             Material.DEEPSLATE_DIAMOND_ORE,
             Material.NETHER_QUARTZ_ORE,
+            Material.NETHER_GOLD_ORE,
             Material.ANCIENT_DEBRIS,
             Material.DIAMOND_ORE
     );
@@ -272,6 +274,14 @@ public class SkyblockSession {
                 advanceQuest(1);
             }
         }
+
+        if (getCurrentQuest() instanceof MobDropsQuest mobDropsQuest) {
+            for (ItemStack drop : event.getDrops()) {
+                if (mobDropsQuest.getMaterials().contains(drop.getType())) {
+                    advanceQuest(drop.getAmount());
+                }
+            }
+        }
     }
 
     public void onMobTamed(EntityTameEvent event) {
@@ -314,6 +324,22 @@ public class SkyblockSession {
                 advanceQuest(1);
             }
         }
+    }
+
+    public void onPiglinBarter(PiglinBarterEvent event) {
+        if (getCurrentQuest() instanceof PiglinBarterAnyQuest) {
+            advanceQuest(1);
+        }
+    }
+
+    public void onItemSmithed(SmithItemEvent event) {
+        if (getCurrentQuest() instanceof SmithingQuest smithingQuest && event.getCurrentItem().getType() == smithingQuest.getMaterial()) {
+            advanceQuest(event.getCurrentItem().getAmount());
+        }
+    }
+
+    public void onEntityDamageEntity(EntityDamageByEntityEvent event) {
+
     }
 
     public void onPlayerFallInVoid(EntityDamageEvent event) {
@@ -466,9 +492,9 @@ public class SkyblockSession {
                     amount = getRand(3);
                     break;
                 }
-                case NETHER_QUARTZ_ORE: {
+                case NETHER_QUARTZ_ORE, NETHER_GOLD_ORE: {
                     mobList = NETHER_MOBS;
-                    amount = 1;
+                    amount = getRand(3);
                     break;
                 }
                 case ANCIENT_DEBRIS: {

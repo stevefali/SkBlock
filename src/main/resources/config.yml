@@ -634,7 +634,7 @@ quests:
     type: cauldron_fill
     title: 'A Special Acacia-n'
     material: LAVA_CAULDRON
-    amount: 1
+    amount: 2
     description: 'Make Lava in a Cauldron'
     reward: 3
     action:
@@ -711,7 +711,7 @@ quests:
     material: HAY_BLOCK
     amount: 32
     description: 'Craft 32 Hay Bales'
-    reward: 4
+    reward: 5
     action: null
     next: craft_lead
   craft_lead:
@@ -720,7 +720,7 @@ quests:
     material: LEAD
     amount: 3
     description: 'Craft 3 Leads'
-    reward: 3
+    reward: 2
     action: null
     next: randy_give_llama
   randy_give_llama:
@@ -737,6 +737,321 @@ quests:
       message: null
       entity: LLAMA
       amount: 2
+    next: breed_llama
+  breed_llama:
+    type: breeding
+    title: 'Hay Day'
+    entity: LLAMA
+    amount: 6
+    description: 'Breed 6 Llamas'
+    reward: 3
+    action: null
+    next: tame_llama
+  tame_llama:
+    type: taming
+    title: 'Hay Day'
+    entity: LLAMA
+    amount: 6
+    description: 'Tame 6 Llamas'
+    reward: 3
+    action: null
+    next: randy_mention_sword
+  randy_mention_sword:
+    type: talk_randy
+    title: 'Hay Day'
+    dialogue:
+      - 'Now you could make a caravan!'
+      - 'Anyway, since you have Diamonds, you should make a new sword!'
+      - "You're going to need it..."
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 1
+    action:
+      action_type: empty
+    next: craft_sword
+  craft_sword:
+    type: craft
+    title: "Let's Get Serious"
+    material: DIAMOND_SWORD
+    amount: 1
+    description: 'Craft a Diamond Sword'
+    reward: 2
+    action: null
+    next: kill_more_mobs
+  kill_more_mobs:
+    type: hunting
+    title: "Let's Get Serious"
+    entity_list:
+      - SKELETON
+      - ZOMBIE
+      - CREEPER
+      - SPIDER
+      - ENDERMAN
+      - WITCH
+      - ZOMBIE_VILLAGER
+      - SLIME
+    amount: 24
+    description: 'Kill 24 Hostile Mobs'
+    reward: 4
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Do you happen to have any golden armor?'
+        - 'It might come in handy soon.'
+    next: craft_golden_helmet
+  craft_golden_helmet:
+    type: craft
+    title: "Let's Get Serious"
+    material: GOLDEN_HELMET
+    amount: 1
+    description: 'Craft a Golden Helmet'
+    reward: 2
+    action: null
+    next: randy_get_nether
+  randy_get_nether:
+    type: talk_randy
+    title: "Let's Get Serious"
+    dialogue:
+      - 'Good. Now you should be all ready for...'
+      - 'Your next island!'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 6
+    action:
+      action_type: set_island
+      island_section: 6
+    next: travel_nether
+  travel_nether:
+    type: travel
+    title: 'Nether Have I Ever'
+    island_section: 6
+    amount: 1
+    description: 'Go to your New Island'
+    reward: 1
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Well look at this! A Nether biome, right here in the Overworld!'
+        - 'Here, generators give you Nether blocks:'
+        - 'Netherrack, Nylium, Soul Sand, and so on... even Glowstone!'
+        - "And... If you're lucky..."
+        - 'Even Ancient Debris!'
+    next: harvest_soul_sand
+  harvest_soul_sand:
+    type: harvest
+    title: 'Nether Have I Ever'
+    material: SOUL_SAND
+    amount: 16
+    description: 'Mine 16 Soul Sand'
+    reward: 3
+    action: null
+    next: smelt_nether_brick
+  smelt_nether_brick:
+    type: smelting
+    title: 'Nether Have I Ever'
+    material: NETHER_BRICK
+    amount: 64
+    description: 'Smelt 64 Nether Brick'
+    reward: 2
+    action: null
+    next: harvest_nether_wart
+  harvest_nether_wart:
+    type: harvest
+    title: 'Nether Have I Ever'
+    material: NETHER_WART
+    amount: 5
+    description: 'Harvest 5 Nether Wart'
+    reward: 3
+    action: null
+    next: randy_mention_blaze
+  randy_mention_blaze:
+    type: talk_randy
+    title: 'Nether Have I Ever'
+    dialogue:
+      - "Nicely done. You're good at this stuff!"
+      - "Let's work on making a Brewing Stand."
+      - "You'll need a Blaze Rod for that."
+      - 'Remember, Blazes can spawn from mining Nether ores like Gold, Quartz, and Ancient Debris.'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 1
+    action:
+      action_type: empty
+    next: harvest_blaze_rod
+  harvest_blaze_rod:
+    type: mob_drop
+    title: 'Nether Have I Ever'
+    material_list:
+      - BLAZE_ROD
+    amount: 2
+    description: 'Harvest 2 Blaze Rods'
+    reward: 6
+    action: null
+    next: craft_brewing_stand
+  craft_brewing_stand:
+    type: craft
+    title: 'Nether Have I Ever'
+    material: BREWING_STAND
+    amount: 1
+    description: 'Craft a Brewing Stand'
+    reward: 1
+    action: null
+    next: hunt_nether_mobs
+  hunt_nether_mobs:
+    type: hunting
+    title: 'Nether Have I Ever'
+    entity_list:
+      - SKELETON
+      - ENDERMAN
+      - PIGLIN
+      - HOGLIN
+      - WITHER_SKELETON
+      - MAGMA_CUBE
+      - BLAZE
+      - ZOMBIFIED_PIGLIN
+    amount: 16
+    description: 'Kill 16 Hostile Nether Mobs'
+    reward: 6
+    action: null
+    next: barter_piglin
+  barter_piglin:
+    type: piglin_barter
+    title: 'Nether Have I Ever'
+    amount: 16
+    description: 'Perform 16 Piglin Barters'
+    reward: 4
+    action: null
+    next: randy_give_strider
+  randy_give_strider:
+    type: talk_randy
+    title: 'Nether Have I Ever'
+    dialogue:
+      - 'Have you seen any Striders spawn yet?'
+      - "You should try breeding some! Here's a spawn egg."
+      - 'Maybe you can get another one to spawn on some lava in the Nether biome.'
+      - "Otherwise, there's always the Skyblock Shop!"
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 6
+    action:
+      action_type: give_item
+      action_material: STRIDER_SPAWN_EGG
+      material_quantity: 1
+    next: breed_strider
+  breed_strider:
+    type: breeding
+    title: 'Nether Have I Ever'
+    entity: STRIDER
+    amount: 6
+    description: 'Breed 6 Striders'
+    reward: 4
+    action: null
+    next: grow_nether_tree
+  grow_nether_tree:
+    type: grow_tree
+    title: 'Nether Have I Ever'
+    tree_types:
+      - CRIMSON_FUNGUS
+      - WARPED_FUNGUS
+    amount: 24
+    description: 'Grow 24 Warped/Crimson Trees'
+    reward: 4
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Those Nether trees are pretty fancy.'
+        - 'I bet you could make some cool stuff with their wood!'
+    next: craft_crimson_plank
+  craft_crimson_plank:
+    type: craft
+    title: 'Nether Have I Ever'
+    material: CRIMSON_PLANKS
+    amount: 64
+    description: 'Craft 64 Crimson Planks'
+    reward: 3
+    action: null
+    next: craft_warped_plank
+  craft_warped_plank:
+    type: craft
+    title: 'Nether Have I Ever'
+    material: WARPED_PLANKS
+    amount: 64
+    description: 'Craft 64 Warped Planks'
+    reward: 3
+    action: null
+    next: harvest_ender_pearl
+  harvest_ender_pearl:
+    type: mob_drop
+    title: 'Nether Have I Ever'
+    material_list:
+      - ENDER_PEARL
+    amount: 12
+    description: 'Harvest 12 Ender Pearls'
+    reward: 6
+    action: null
+    next: craft_ender_chest
+  craft_ender_chest:
+    type: craft
+    title: 'Nether Have I Ever'
+    material: ENDER_CHEST
+    amount: 2
+    description: 'Craft 2 Ender Chests'
+    reward: 4
+    action: null
+    next: craft_netherite_sword
+  craft_netherite_sword:
+    type: smithing
+    title: 'Nether Have I Ever'
+    material: NETHERITE_SWORD
+    amount: 1
+    description: 'Craft a Netherite Sword'
+    reward: 4
+    action:
+      action_type: randy_speak
+      dialogue:
+        - "That's quite a sword!"
+        - 'Making Netherite items is pretty O.P.'
+        - '...You might want some armor for this next quest...'
+    next: breed_hoglin
+  breed_hoglin:
+    type: breeding
+    title: 'Nether Have I Ever'
+    entity: HOGLIN
+    amount: 10
+    description: 'Breed 10 Hoglins'
+    reward: 8
+    action: null
+    next: randy_give_ice_spikes
+  randy_give_ice_spikes:
+    type: talk_randy
+    title: 'Nether Have I Ever'
+    dialogue:
+      - 'You did it! Wow, you really are good at this.'
+      - 'To reward all your hard work, you get a new island.'
+      - 'Go check it out!'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 6
+    action:
+      action_type: set_island
+      island_section: 7
+    next: travel_ice_spikes
+  travel_ice_spikes:
+    type: travel
+    title: ''
+    island_section: 7
+    amount: 1
+    description: 'Go to your New Island'
+    reward: 1
+    action:
+     action_type: randy_speak
+     dialogue:
+        - ''
+
+
+
+
+
 
 
 

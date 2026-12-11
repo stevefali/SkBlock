@@ -20,6 +20,7 @@ import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.util.Vector;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
@@ -269,6 +270,24 @@ public class IslandSetter {
                 islandName = "Nether";
                 islandLocation = getIslandVec3(NETHER_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.NETHERRACK);
+
+                Chest chest = setChest(new Location(world, 101, 65, 101));
+                Inventory inventory = chest.getInventory();
+                inventory.setItem(0, new ItemStack(Material.GOLD_NUGGET, 1));
+                inventory.setItem(1, new ItemStack(Material.GOLD_NUGGET, 1));
+                inventory.setItem(2, new ItemStack(Material.CRYING_OBSIDIAN, 1));
+                inventory.setItem(5, new ItemStack(Material.NETHERRACK, 3));
+                inventory.setItem(8, new ItemStack(Material.FLINT_AND_STEEL, 1));
+                inventory.setItem(9, new ItemStack(Material.NETHER_WART, 1));
+                inventory.setItem(10, new ItemStack(Material.ROTTEN_FLESH, 1));
+                inventory.setItem(11, new ItemStack(Material.BONE, 4));
+                inventory.setItem(13, new ItemStack(Material.WARPED_FUNGUS, 1));
+                inventory.setItem(19, new ItemStack(Material.BLAZE_SPAWN_EGG, 1));
+                inventory.setItem(21, new ItemStack(Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 1));
+                inventory.setItem(25, new ItemStack(Material.OBSIDIAN, 2));
+                inventory.setItem(26, new ItemStack(Material.CRIMSON_FUNGUS, 1));
+
+
                 break;
             }
             case 7: {
