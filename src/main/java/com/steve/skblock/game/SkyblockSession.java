@@ -204,7 +204,7 @@ public class SkyblockSession {
     }
 
     public void onMiningSpawn(EntityType entityType, int amount) {
-        if (getCurrentQuest() instanceof SpawningQuest spawningQuest && spawningQuest.getEntityTypes().contains(entityType)) {
+        if (getCurrentQuest() instanceof MiningSpawnQuest miningSpawnQuest && miningSpawnQuest.getEntityTypes().contains(entityType)) {
             advanceQuest(amount);
         }
     }
@@ -235,6 +235,9 @@ public class SkyblockSession {
         } else if (event.getEntity() instanceof Hoglin hoglin
                 && hoglin.getLocation().getBlock().getBiome().getKey().toString().equals(NETHER_KEY)) {
             hoglin.setImmuneToZombification(true);
+        }
+        if (getCurrentQuest() instanceof SpawningQuest spawningQuest && spawningQuest.getEntityTypes().contains(event.getEntityType())) {
+            advanceQuest(1);
         }
     }
 
@@ -302,7 +305,7 @@ public class SkyblockSession {
     }
 
     public void onVehicleChangeBlock(Vehicle vehicle, Vec3i position) {
-        if (getCurrentQuest() instanceof VehicleTravelQuest vehicleTravelQuest && vehicle.getType() == vehicleTravelQuest.getVehicle()) {
+        if (getCurrentQuest() instanceof VehicleTravelQuest vehicleTravelQuest && vehicleTravelQuest.getVehicles().contains(vehicle.getType())) {
             if (vehicleQuestBlocks.contains(position)) {
                 return;
             }
@@ -335,6 +338,28 @@ public class SkyblockSession {
     public void onItemSmithed(SmithItemEvent event) {
         if (getCurrentQuest() instanceof SmithingQuest smithingQuest && event.getCurrentItem().getType() == smithingQuest.getMaterial()) {
             advanceQuest(event.getCurrentItem().getAmount());
+        }
+    }
+
+    public void onEntityTransform(EntityTransformEvent event) {
+        if (getCurrentQuest() instanceof CureQuest && event.getTransformReason() == EntityTransformEvent.TransformReason.CURED) {
+            advanceQuest(1);
+        }
+        if (getCurrentQuest() instanceof ZombifyVillagerQuest && event.getTransformReason() == EntityTransformEvent.TransformReason.INFECTION) {
+            advanceQuest(1);
+        }
+        if (getCurrentQuest() instanceof CreateStrayQuest && event.getTransformReason() == EntityTransformEvent.TransformReason.FROZEN) {
+            advanceQuest(1);
+        }
+//        plugin.getLogger().info("Entity Transformed: " + event.getTransformedEntity().getType().name() + ", " + event.getTransformReason().name());
+    }
+
+    public void onCampfireCook(BlockCookEvent event) {
+        if (getCurrentQuest() instanceof CampfireCookQuest campfireCookQuest && campfireCookQuest.getMaterials().contains(event.getResult().getType())) {
+            Material blockType = event.getBlock().getType();
+            if (blockType == Material.CAMPFIRE || blockType == Material.SOUL_CAMPFIRE) {
+                advanceQuest(event.getResult().getAmount());
+            }
         }
     }
 

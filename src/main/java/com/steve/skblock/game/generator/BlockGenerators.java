@@ -86,10 +86,10 @@ public class BlockGenerators {
 
 
     public static final MegaGenerator<Material> END_STONE_GENERATOR = MegaGenerator.<Material>builder()
-            .add(Material.END_STONE, 140)
+            .add(Material.END_STONE, 130)
             .add(Material.IRON_ORE, 35)
-            .add(Material.COAL_ORE, 30)
-            .add(Material.GOLD_ORE, 30)
+            .add(Material.COAL_ORE, 35)
+            .add(Material.GOLD_ORE, 35)
             .add(Material.DIAMOND_ORE, 15)
             .build();
 

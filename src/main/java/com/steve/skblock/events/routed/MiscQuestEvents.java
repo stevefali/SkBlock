@@ -8,6 +8,7 @@ import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.BlockCookEvent;
 import org.bukkit.event.block.BlockFormEvent;
 import org.bukkit.event.block.CauldronLevelChangeEvent;
 import org.bukkit.event.entity.EntityBreedEvent;
@@ -67,7 +68,6 @@ public class MiscQuestEvents implements Listener {
         SkyblockSession skyblockSession = sessionRegistry.getSession(event.getWorld());
         if (skyblockSession != null) {
             skyblockSession.onTreeGrow(event);
-            return;
         }
     }
 
@@ -84,7 +84,6 @@ public class MiscQuestEvents implements Listener {
         SkyblockSession skyblockSession = sessionRegistry.getSession(event.getEntity().getWorld());
         if (skyblockSession != null) {
             skyblockSession.onEntityBreed(event);
-            return;
         }
     }
 
@@ -107,7 +106,6 @@ public class MiscQuestEvents implements Listener {
         SkyblockSession skyblockSession = sessionRegistry.getSession(event.getBlock().getWorld());
         if (skyblockSession != null) {
             skyblockSession.onGenerateBlock(event);
-            return;
         }
     }
 
@@ -116,6 +114,14 @@ public class MiscQuestEvents implements Listener {
         SkyblockSession skyblockSession = sessionRegistry.getSession(event.getEntity().getWorld());
         if (skyblockSession != null) {
             skyblockSession.onPiglinBarter(event);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onBlockCook(BlockCookEvent event) {
+        SkyblockSession skyblockSession = sessionRegistry.getSession(event.getBlock().getWorld());
+        if (skyblockSession != null) {
+            skyblockSession.onCampfireCook(event);
         }
     }
 

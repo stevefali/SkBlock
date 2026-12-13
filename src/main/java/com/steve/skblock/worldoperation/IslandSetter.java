@@ -301,6 +301,26 @@ public class IslandSetter {
 
                 world.spawnEntity(villagerLocation, EntityType.VILLAGER);
                 islandLocation = getIslandVec3(ICE_SPIKES_COORDS);
+
+                Chest chest = setChest(new Location(world, 99, 65, -1));
+                Inventory inventory = chest.getInventory();
+                inventory.setItem(1, new ItemStack(Material.ICE, 23));
+                inventory.setItem(2, new ItemStack(Material.SNOWBALL, 1));
+                inventory.setItem(4, new ItemStack(Material.SNOWBALL, 1));
+                inventory.setItem(5, new ItemStack(Material.STICK, 2));
+                inventory.setItem(7, new ItemStack(Material.GRASS_BLOCK, 1));
+                inventory.setItem(8, new ItemStack(Material.EXPERIENCE_BOTTLE, 1));
+                inventory.setItem(9, new ItemStack(Material.KELP, 1));
+                inventory.setItem(10, new ItemStack(Material.COBBLESTONE, 1));
+                inventory.setItem(11, new ItemStack(Material.ICE, 1));
+                inventory.setItem(14, new ItemStack(Material.POLAR_BEAR_SPAWN_EGG, 1));
+                inventory.setItem(15, new ItemStack(Material.FERMENTED_SPIDER_EYE, 1));
+                inventory.setItem(16, new ItemStack(Material.SNOWBALL, 1));
+                inventory.setItem(19, new ItemStack(Material.IRON_BARS, 2));
+                inventory.setItem(20, new ItemStack(Material.SOUL_SOIL, 1));
+                inventory.setItem(21, new ItemStack(Material.SALMON, 1));
+                inventory.setItem(24, new ItemStack(Material.GRAVEL, 3));
+                inventory.setItem(25, new ItemStack(Material.GOLD_INGOT, 1));
                 break;
             }
             case 8: {

@@ -2,6 +2,7 @@ package com.steve.skblock.game;
 
 import com.steve.skblock.Skblock;
 import com.steve.skblock.game.data.SkyblockDataStore;
+import com.steve.skblock.game.quest.type.TravelIglooQuest;
 import com.steve.skblock.game.quest.type.TravelQuest;
 import com.steve.skblock.sidebar.SkyblockSidebar;
 import com.steve.skblock.util.NameFormatter;
@@ -108,6 +109,11 @@ public class SessionRegistry {
 
                             if (session.getCurrentQuest() instanceof TravelQuest travelQuest) {
                                 if (travelQuest.getRegionBox().contains(player.getLocation().toVector())) {
+                                    session.advanceQuest(1);
+                                }
+                            }
+                            if (session.getCurrentQuest() instanceof TravelIglooQuest travelIglooQuest) {
+                                if (travelIglooQuest.getRegionBox().contains(player.getLocation().toVector())) {
                                     session.advanceQuest(1);
                                 }
                             }

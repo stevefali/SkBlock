@@ -419,7 +419,7 @@ quests:
         - 'But beware! Mining gold has a chance to spawn hostile mobs.'
     next: spawn_mining
   spawn_mining:
-    type: spawning
+    type: mining_spawn
     title: 'Not a Bad Land'
     entity_list:
       - SKELETON
@@ -523,9 +523,10 @@ quests:
   travel_minecart:
     type: vehicle_travel
     title: "Let's Get Moving"
-    entity: MINECART
+    entity_list:
+      - MINECART
     amount: 300
-    description: 'Travel 400 Blocks by Rail'
+    description: 'Travel 300 Blocks by Rail'
     reward: 4
     action: null
     next: randy_give_saddle
@@ -1038,15 +1039,285 @@ quests:
     next: travel_ice_spikes
   travel_ice_spikes:
     type: travel
-    title: ''
+    title: "It's Cold Outside"
     island_section: 7
     amount: 1
     description: 'Go to your New Island'
     reward: 1
     action:
-     action_type: randy_speak
-     dialogue:
-        - ''
+      action_type: randy_speak
+      dialogue:
+        - 'Welcome to your Ice Spikes island!'
+        - 'Hey, do you hear something?...'
+        - "I think it's coming from the Igloo..."
+    next: travel_igloo
+  travel_igloo:
+    type: travel_igloo
+    title: "It's Cold Outside"
+    amount: 1
+    description: 'Investigate the Igloo'
+    reward: 2
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Wow, cool dungeon!'
+        - 'And look, a Villager... You could trade with him!'
+        - "You know, if you zombify him and then cure him again, he'll give you better trades."
+    next: zombify_villager
+  zombify_villager:
+    type: zombify_villager
+    title: "It's Cold Outside"
+    amount: 1
+    description: 'Zombify a Villager'
+    reward: 4
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Great! Now cure him.'
+    next: cure_villager
+  cure_villager:
+    type: cure
+    title: "It's Cold Outside"
+    amount: 1
+    description: 'Cure a Villager'
+    reward: 4
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Perfect! Now you can get better trades.'
+        - "We're sure off to a good start with this island!"
+    next: craft_fermented_eye
+  craft_fermented_eye:
+    type: craft
+    title: "It's Cold Outside"
+    material: FERMENTED_SPIDER_EYE
+    amount: 5
+    description: 'Craft 5 Fermented Spider Eye'
+    reward: 1
+    action: null
+    next: catch_more_fish
+  catch_more_fish:
+    type: fishing
+    title: "It's Cold Outside"
+    material_list:
+      - COD
+      - SALMON
+    amount: 12
+    description: 'Catch 12 Salmon or Cod'
+    reward: 2
+    action: null
+    next: craft_snow_block
+  craft_snow_block:
+    type: craft
+    title: "It's Cold Outside"
+    material: SNOW_BLOCK
+    amount: 48
+    description: 'Craft 48 Snow Blocks'
+    reward: 1
+    action:
+      action_type: randy_speak
+      dialogue:
+        - "It's great that you can trade with Villagers now..."
+        - "But why don't we expand that enterprise?!"
+    next: breed_villager
+  breed_villager:
+    type: breeding
+    title: "It's Cold Outside"
+    entity: VILLAGER
+    amount: 4
+    description: 'Breed 4 Villagers'
+    reward: 4
+    action: null
+    next: spawn_snow_golem
+  spawn_snow_golem:
+    type: spawning
+    title: "It's Cold Outside"
+    entity_list:
+      - SNOW_GOLEM
+    amount: 3
+    description: 'Spawn 3 Snow Golems'
+    reward: 4
+    action: null
+    next: randy_give_packed_ice
+  randy_give_packed_ice:
+    type: talk_randy
+    title: "It's Cold Outside"
+    dialogue:
+      - "Ever try riding a boat on ice? It's super fast!"
+      - "Packed Ice doesn't melt..."
+      - 'So you could make a track that would be a great way of getting from island to island!'
+      - 'To harvest Ice, you need a Pickaxe with Silk Touch.'
+      - 'I can also trade you Ice in exchange for Snow Blocks in the Skyblock Shop!'
+      - "Here's some Packed Ice to get you started."
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 6
+    action:
+      action_type: give_item
+      action_material: PACKED_ICE
+      material_quantity: 32
+    next: travel_boat
+  travel_boat:
+    type: vehicle_travel
+    title: "It's Cold Outside"
+    entity_list:
+      - OAK_BOAT
+      - OAK_CHEST_BOAT
+      - SPRUCE_BOAT
+      - SPRUCE_CHEST_BOAT
+      - BIRCH_BOAT
+      - BIRCH_CHEST_BOAT
+      - JUNGLE_BOAT
+      - JUNGLE_CHEST_BOAT
+      - ACACIA_BOAT
+      - ACACIA_CHEST_BOAT
+      - CHERRY_BOAT
+      - CHERRY_CHEST_BOAT
+      - DARK_OAK_BOAT
+      - DARK_OAK_CHEST_BOAT
+      - PALE_OAK_BOAT
+      - PALE_OAK_CHEST_BOAT
+      - MANGROVE_BOAT
+      - MANGROVE_CHEST_BOAT
+      - BAMBOO_RAFT
+      - BAMBOO_CHEST_RAFT
+    amount: 400
+    description: 'Travel 400 Blocks by Boat'
+    reward: 5
+    action: null
+    next: randy_mention_snow
+  randy_mention_snow:
+    type: talk_randy
+    title: "It's Cold Outside"
+    dialogue:
+      - "Looks like it's starting to rain. That'll mean snow in your cold biomes."
+      - 'This would be a great time to collect some Powder Snow in a Cauldron!'
+      - 'It takes some patience, though...'
+      - 'So you might want to use more than one Cauldron'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 1
+    action:
+      action_type: custom
+      custom_action_name: RainAction
+    next: make_powder_snow
+  make_powder_snow:
+    type: cauldron_fill
+    title: "It's Cold Outside"
+    material: POWDER_SNOW_CAULDRON
+    amount: 1
+    description: 'Make Powder Snow (Cauldron)'
+    reward: 6
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Your patience has paid off!'
+        - 'You can collect that Powder Snow with an empty bucket.'
+        - 'It can be handy for making mob traps!'
+    next: make_stray
+  make_stray:
+    type: create_stray
+    title: "It's Cold Outside"
+    amount: 1
+    description: 'Turn a Skeleton into a Stray'
+    reward: 4
+    action: null
+    next: craft_blue_ice
+  craft_blue_ice:
+    type: craft
+    title: "It's Cold Outside"
+    material: BLUE_ICE
+    amount: 16
+    description: 'Craft 16 Blue Ice'
+    reward: 4
+    action: null
+    next: randy_mention_basalt
+  randy_mention_basalt:
+    type: talk_randy
+    title: "It's Cold Outside"
+    dialogue:
+      - 'Have you ever made a Basalt generator?'
+      - 'You make lava flow over Soul Soil and next to Blue Ice.'
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 1
+    action: null
+    next: smelt_smooth_basalt
+  smelt_smooth_basalt:
+    type: smelting
+    title: "It's Cold Outside"
+    material: SMOOTH_BASALT
+    amount: 64
+    description: 'Smelt 64 Smooth Basalt'
+    reward: 3
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'All these Ice Spikes quests must be making you cold.'
+        - "There's nothing like a nice campfire for warming up again!"
+        - 'We could even roast some food on it!'
+    next: craft_campfire
+  craft_campfire:
+    type: craft
+    title: "It's Cold Outside"
+    material: CAMPFIRE
+    amount: 1
+    description: 'Craft a Campfire'
+    reward: 2
+    action: null
+    next: cook_fish_campfire
+  cook_fish_campfire:
+    type: campfire_cook
+    title: "It's Cold Outside"
+    material_list:
+      - COD
+      - SALMON
+    amount: 4
+    description: 'Cook 4 fish on a Campfire'
+    reward: 2
+    action: null
+    next: hunt_stray
+  hunt_stray:
+    type: hunting
+    title: "It's Cold Outside"
+    entity_list:
+      - STRAY
+    amount: 24
+    description: 'Kill 24 Strays'
+    reward: 6
+    action: null
+    next: randy_give_end
+  randy_give_end:
+    type: talk_randy
+    title: "It's Cold Outside"
+    dialogue:
+      - "Guess what? It's time for the 8th and final island!"
+      - "You've earned it."
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 6
+    action:
+      action_type: set_island
+      island_section: 8
+    next: travel_end
+  travel_end:
+    type: travel
+    title: ''
+    island_section: 1
+    amount: 1
+    description: 'Go to your New Island'
+    reward: 1
+    action:
+      action_type: randy_speak
+      dialogue:
+        - 'Well, here it is, the End Island!'
+        - 'Everything in the Skyblock Shop is now unlocked.'
+        - 'In this biome, generators produce End Stone, and have a higher chance of yielding Iron, Coal, Gold, and Diamonds!'
+
+
+
+
+
 
 
 

@@ -57,6 +57,15 @@ public class ProtectServerEvents implements Listener {
 
     @EventHandler(ignoreCancelled = true)
     public void onDamageEntity(EntityDamageByEntityEvent event) {
+        if (event.getEntity() instanceof Villager villager && event.getDamager() instanceof Zombie) {
+            if (villager.getHealth() - event.getFinalDamage() > 0) {
+                return;
+            }
+            event.setCancelled(true);
+            villager.zombify();
+            return;
+        }
+
         if (!isEntityProtected(event.getEntity())) {
             return;
         }

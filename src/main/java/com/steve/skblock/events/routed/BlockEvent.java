@@ -9,10 +9,7 @@ import org.bukkit.TreeType;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
-import org.bukkit.event.block.BlockBreakEvent;
-import org.bukkit.event.block.BlockDropItemEvent;
-import org.bukkit.event.block.BlockGrowEvent;
-import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.block.*;
 import org.bukkit.plugin.Plugin;
 
 import java.util.ArrayList;
@@ -156,6 +153,9 @@ public class BlockEvent implements Listener {
 
     // TODO: Remove this!
 //    @EventHandler(ignoreCancelled = true)
+//    public void onCampfireRoast(BlockCookEvent event) {
+//        plugin.getLogger().info("Cooked " + event.getResult().getType().name() + " on a " + event.getBlock().getType().name());
+//    }
 //    public void onPiglinTrade(PiglinBarterEvent event) {
 //        System.out.println("Piglin Barter!");
 //    }

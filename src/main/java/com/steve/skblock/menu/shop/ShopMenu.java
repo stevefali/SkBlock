@@ -62,7 +62,13 @@ public class ShopMenu extends InventoryMenu {
             new ShopItem(38, new ItemStack(Material.STRIDER_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.NETHERRACK),
             new ShopItem(39, new ItemStack(Material.NETHERITE_UPGRADE_SMITHING_TEMPLATE, 1), new ItemStack(Material.DIAMOND_BLOCK, 1), GeneratorType.NETHERRACK),
             new ShopItem(40, new ItemStack(Material.WARPED_NYLIUM, 1), new ItemStack(Material.GOLD_INGOT, 1), GeneratorType.NETHERRACK),
-            new ShopItem(41, new ItemStack(Material.CRIMSON_NYLIUM, 1), new ItemStack(Material.GOLD_INGOT, 1), GeneratorType.NETHERRACK)
+            new ShopItem(41, new ItemStack(Material.CRIMSON_NYLIUM, 1), new ItemStack(Material.GOLD_INGOT, 1), GeneratorType.NETHERRACK),
+
+            new ShopItem(42, new ItemStack(Material.SNOWBALL, 10), new ItemStack(Material.COPPER_INGOT, 1), GeneratorType.NETHERRACK),
+            new ShopItem(43, new ItemStack(Material.ICE, 4), new ItemStack(Material.SNOW_BLOCK, 4), GeneratorType.NETHERRACK),
+            new ShopItem(44, new ItemStack(Material.BLUE_ICE, 2), new ItemStack(Material.IRON_INGOT, 1), GeneratorType.NETHERRACK),
+            new ShopItem(46, new ItemStack(Material.STRAY_SPAWN_EGG, 1), new ItemStack(Material.IRON_INGOT, 64), GeneratorType.NETHERRACK),
+            new ShopItem(47, new ItemStack(Material.SOUL_SOIL, 1),  new ItemStack(Material.SOUL_SAND, 4), GeneratorType.NETHERRACK)
 
 
     );

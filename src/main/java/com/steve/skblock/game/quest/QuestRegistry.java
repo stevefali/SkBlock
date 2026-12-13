@@ -240,7 +240,7 @@ public class QuestRegistry {
                 )
         );
         questTypeFactories.put(
-                "spawning", (id, section) -> new SpawningQuest(
+                "mining_spawn", (id, section) -> new MiningSpawnQuest(
                         id,
                         section.getString(TITLE_KEY),
                         section.getString(DESCRIPTION_KEY),
@@ -280,7 +280,7 @@ public class QuestRegistry {
                         id,
                         section.getString(TITLE_KEY),
                         section.getString(DESCRIPTION_KEY),
-                        EntityType.valueOf(section.getString(ENTITY_KEY)),
+                        buildEntityTypeList(section.getStringList(ENTITY_LIST_KEY)),
                         section.getInt(AMOUNT_KEY),
                         section.getInt(REWARD_KEY),
                         buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
@@ -328,6 +328,74 @@ public class QuestRegistry {
                         section.getString(TITLE_KEY),
                         section.getString(DESCRIPTION_KEY),
                         Material.getMaterial(section.getString(MATERIAL_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "cure", (id, section) -> new CureQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "zombify_villager", (id, section) -> new ZombifyVillagerQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "travel_igloo", (id, section) -> new TravelIglooQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "spawning", (id, section) -> new SpawningQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        buildEntityTypeList(section.getStringList(ENTITY_LIST_KEY)),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "create_stray", (id, section) -> new CreateStrayQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        section.getInt(AMOUNT_KEY),
+                        section.getInt(REWARD_KEY),
+                        buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),
+                        section.getString(NEXT_KEY)
+                )
+        );
+        questTypeFactories.put(
+                "campfire_cook", (id, section) -> new CampfireCookQuest(
+                        id,
+                        section.getString(TITLE_KEY),
+                        section.getString(DESCRIPTION_KEY),
+                        buildMaterialList(section.getStringList(MATERIAL_LIST_KEY)),
                         section.getInt(AMOUNT_KEY),
                         section.getInt(REWARD_KEY),
                         buildRewardActionFromConfig(section.getConfigurationSection(ACTION_KEY)),

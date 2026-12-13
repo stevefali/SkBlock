@@ -8,6 +8,7 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.entity.CreatureSpawnEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
 import org.bukkit.event.entity.EntityTameEvent;
+import org.bukkit.event.entity.EntityTransformEvent;
 
 public class MobEvent implements Listener {
 
@@ -42,6 +43,19 @@ public class MobEvent implements Listener {
         SkyblockSession skyblockSession = sessionRegistry.getSession(event.getEntity().getWorld());
         if (skyblockSession != null) {
             skyblockSession.onMobTamed(event);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onTransform(EntityTransformEvent event) {
+        if (event.getTransformReason() != EntityTransformEvent.TransformReason.CURED
+                && event.getTransformReason() != EntityTransformEvent.TransformReason.INFECTION
+                && event.getTransformReason() != EntityTransformEvent.TransformReason.FROZEN) {
+            return;
+        }
+        SkyblockSession skyblockSession = sessionRegistry.getSession(event.getEntity().getWorld());
+        if (skyblockSession != null) {
+            skyblockSession.onEntityTransform(event);
         }
     }
 

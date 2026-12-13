@@ -100,6 +100,34 @@ public class MenuProvider {
                 }
         );
 
+        MenuItem rain = new MenuItem(
+                8,
+                Material.TUBE_CORAL_FAN,
+                "§eRain",
+                List.of("Change the weather to Rain"),
+                event -> {
+                    Player player = (Player) event.getWhoClicked();
+                    World world = player.getWorld();
+                    world.setStorm(true);
+                    world.setThundering(false);
+                    player.closeInventory();
+                }
+        );
+
+        MenuItem clear = new MenuItem(
+                17,
+                Material.HORN_CORAL_FAN,
+                "§eClear Weather",
+                List.of("Change the weather to Clear"),
+                event -> {
+                    Player player = (Player) event.getWhoClicked();
+                    World world = player.getWorld();
+                    world.setStorm(false);
+                    world.setThundering(false);
+                    player.closeInventory();
+                }
+        );
+
         MenuItem skyblockShop = new MenuItem(
                 9,
                 Material.DIAMOND,
@@ -118,7 +146,7 @@ public class MenuProvider {
         addItem(lobbyMenu, mainLobbyTeleport, worldTeleport, worldDelete);
 
         // Skyblock Menu
-        addItem(skyblockMenu, skyblockShop, mainLobbyTeleport, skyblockLobbyTeleport);
+        addItem(skyblockMenu, skyblockShop, mainLobbyTeleport, skyblockLobbyTeleport, rain, clear);
 
     }
 

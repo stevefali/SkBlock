@@ -7,9 +7,6 @@ import java.util.List;
 
 public class SpawningQuest extends BaseMobListQuest {
 
-    /**
-     * For quests requiring players to trigger spawns from mining ores
-     */
     public SpawningQuest(
             String id,
             String title,
