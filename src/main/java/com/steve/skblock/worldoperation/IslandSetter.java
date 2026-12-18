@@ -180,7 +180,7 @@ public class IslandSetter {
             case 1: {
                 islandName = "Taiga";
                 islandLocation = getIslandVec3(TAIGA_COORDS);
-                Chest chest = setChest(new Location(world, -3, 65, 99));
+                Chest chest = setChest(new Location(world, -3, ISLAND_HEIGHT, 99));
                 Inventory chestInventory = chest.getInventory();
                 chestInventory.setItem(1, new ItemStack(Material.POTATO, 3));
                 chestInventory.setItem(5, new ItemStack(Material.MOSSY_COBBLESTONE, 4));
@@ -194,7 +194,7 @@ public class IslandSetter {
                 islandLocation = getIslandVec3(DESERT_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.SAND);
 
-                Chest chest = setChest(new Location(world, -4, 65, -101));
+                Chest chest = setChest(new Location(world, -4, ISLAND_HEIGHT, -101));
                 Inventory chestInventory = chest.getInventory();
                 chestInventory.setItem(1, new ItemStack(Material.CARROT, 3));
                 chestInventory.setItem(3, new ItemStack(Material.RABBIT_SPAWN_EGG, 2));
@@ -208,7 +208,7 @@ public class IslandSetter {
                 islandLocation = getIslandVec3(JUNGLE_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.GRASS_BLOCK);
 
-                Chest chest = setChest(new Location(world, -100, 65, -100));
+                Chest chest = setChest(new Location(world, -100, ISLAND_HEIGHT, -100));
                 Inventory inventory = chest.getInventory();
                 inventory.setItem(0, new ItemStack(Material.OAK_SAPLING, 1));
                 inventory.setItem(3, new ItemStack(Material.STICK, 2));
@@ -248,7 +248,7 @@ public class IslandSetter {
                 islandLocation = getIslandVec3(SAVANNA_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.DEEPSLATE);
 
-                Chest chest = setChest(new Location(world, -101, 65, 101));
+                Chest chest = setChest(new Location(world, -101, ISLAND_HEIGHT, 101));
                 Inventory inventory = chest.getInventory();
                 inventory.setItem(1, new ItemStack(Material.ACACIA_SAPLING, 1));
                 inventory.setItem(2, new ItemStack(Material.SADDLE, 1));
@@ -271,7 +271,7 @@ public class IslandSetter {
                 islandLocation = getIslandVec3(NETHER_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.NETHERRACK);
 
-                Chest chest = setChest(new Location(world, 101, 65, 101));
+                Chest chest = setChest(new Location(world, 101, ISLAND_HEIGHT, 101));
                 Inventory inventory = chest.getInventory();
                 inventory.setItem(0, new ItemStack(Material.GOLD_NUGGET, 1));
                 inventory.setItem(1, new ItemStack(Material.GOLD_NUGGET, 1));
@@ -302,7 +302,7 @@ public class IslandSetter {
                 world.spawnEntity(villagerLocation, EntityType.VILLAGER);
                 islandLocation = getIslandVec3(ICE_SPIKES_COORDS);
 
-                Chest chest = setChest(new Location(world, 99, 65, -1));
+                Chest chest = setChest(new Location(world, 99, ISLAND_HEIGHT, -1));
                 Inventory inventory = chest.getInventory();
                 inventory.setItem(1, new ItemStack(Material.ICE, 23));
                 inventory.setItem(2, new ItemStack(Material.SNOWBALL, 1));
@@ -327,6 +327,23 @@ public class IslandSetter {
                 islandName = "The End";
                 islandLocation = getIslandVec3(END_COORDS);
                 Skblock.getSessionRegistry().getSession(world).unlockGenerator(GeneratorType.END_STONE);
+
+                Chest chest = setChest(new Location(world, 96, ISLAND_HEIGHT, -103));
+                Inventory inventory = chest.getInventory();
+                inventory.setItem(0, new ItemStack(Material.PURPUR_BLOCK, 2));
+                inventory.setItem(1, new ItemStack(Material.CHORUS_PLANT, 2));
+                inventory.setItem(2, new ItemStack(Material.IRON_BARS, 2));
+                inventory.setItem(5, new ItemStack(Material.END_STONE, 1));
+                inventory.setItem(6, new ItemStack(Material.BLAZE_ROD, 1));
+                inventory.setItem(8, new ItemStack(Material.CHORUS_FLOWER, 1));
+                inventory.setItem(9, new ItemStack(Material.ENDERMITE_SPAWN_EGG, 1));
+                inventory.setItem(11, new ItemStack(Material.CHORUS_FRUIT, 1));
+                inventory.setItem(12, new ItemStack(Material.END_STONE, 1));
+                inventory.setItem(15, new ItemStack(Material.PURPUR_BLOCK, 1));
+                inventory.setItem(20, new ItemStack(Material.SHULKER_SHELL, 1));
+                inventory.setItem(21, new ItemStack(Material.END_STONE, 1));
+                inventory.setItem(26, new ItemStack(Material.DRAGON_HEAD, 1));
+
                 break;
             }
             default: {

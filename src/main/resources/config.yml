@@ -1302,8 +1302,8 @@ quests:
     next: travel_end
   travel_end:
     type: travel
-    title: ''
-    island_section: 1
+    title: 'No Dragons Here'
+    island_section: 8
     amount: 1
     description: 'Go to your New Island'
     reward: 1
@@ -1313,23 +1313,141 @@ quests:
         - 'Well, here it is, the End Island!'
         - 'Everything in the Skyblock Shop is now unlocked.'
         - 'In this biome, generators produce End Stone, and have a higher chance of yielding Iron, Coal, Gold, and Diamonds!'
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    next: harvest_end_stone
+  harvest_end_stone:
+    type: harvest
+    title: 'No Dragons Here'
+    material: END_STONE
+    amount: 64
+    description: 'Mine 64 End Stone'
+    reward: 3
+    action:
+      action_type: give_item
+      action_material: GOLD_BLOCK
+      material_quantity: 1
+    next: plant_chorus
+  plant_chorus:
+    type: place
+    title: 'No Dragons Here'
+    material: CHORUS_FLOWER
+    amount: 24
+    description: 'Plant 24 Chorus Flowers'
+    reward: 4
+    action:
+      action_type: give_item
+      action_material: GOLD_BLOCK
+      material_quantity: 1
+    next: smelt_popped_chorus
+  smelt_popped_chorus:
+    type: smelting
+    title: 'No Dragons Here'
+    material: POPPED_CHORUS_FRUIT
+    amount: 32
+    description: 'Smelt 32 Popped Chorus'
+    reward: 4
+    action:
+      action_type: give_item
+      action_material: GHAST_TEAR
+      material_quantity: 1
+    next: craft_purpur
+  craft_purpur:
+    type: craft
+    title: 'No Dragons Here'
+    material: PURPUR_BLOCK
+    amount: 64
+    description: 'Craft 64 Purpur Blocks'
+    reward: 3
+    action:
+      action_type: give_item
+      action_material: GHAST_TEAR
+      material_quantity: 1
+    next: hunt_more_endermen
+  hunt_more_endermen:
+    type: hunting
+    title: 'No Dragons Here'
+    entity_list:
+      - ENDERMAN
+    amount: 24
+    description: 'Kill 24 Endermen'
+    reward: 5
+    action:
+      action_type: give_item
+      action_material: DIAMOND
+      material_quantity: 1
+    next: mine_diamonds
+  mine_diamonds:
+    type: harvest
+    title: 'No Dragons Here'
+    material: DIAMOND
+    amount: 24
+    description: 'Mine 24 Diamonds'
+    reward: 4
+    action:
+      action_type: give_item
+      action_material: GOLD_BLOCK
+      material_quantity: 2
+    next: craft_end_rod
+  craft_end_rod:
+    type: craft
+    title: 'No Dragons Here'
+    material: END_ROD
+    amount: 24
+    description: 'Craft 24 End Rods'
+    reward: 4
+    action:
+      action_type: give_item
+      action_material: DIAMOND
+      material_quantity: 1
+    next: randy_mention_shulker
+  randy_mention_shulker:
+    type: talk_randy
+    title: 'No Dragons Here'
+    dialogue:
+      - "You've accumulated a lot of cool stuff!"
+      - "Why don't you make some Shulker boxes to put things in?"
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 2
+    action:
+      action_type: empty
+    next: craft_shulker_box
+  craft_shulker_box:
+    type: craft
+    title: 'No Dragons Here'
+    material: SHULKER_BOX
+    amount: 6
+    description: 'Craft 6 Shulker Boxes'
+    reward: 4
+    action:
+      action_type: give_item
+      action_material: GOLD_BLOCK
+      material_quantity: 1
+    next: craft_end_crystal
+  craft_end_crystal:
+    type: craft
+    title: 'No Dragons Here'
+    material: END_CRYSTAL
+    amount: 5
+    description: 'Craft 5 End Crystals'
+    reward: 4
+    action: null
+    next: randy_congratulate
+  randy_congratulate:
+    type: talk_randy
+    title: 'No Dragons Here'
+    dialogue:
+      - 'Well, you did it, you made it through all the quests!'
+      - 'Congratulations!'
+      - "It's been fun, hasn't it?!"
+      - "Even though I have no more quests for you, this isn't the end of Skyblock..."
+      - "I'm excited to see what interesting things you do or build next, and I'm sure there are many fun adventures ahead for you in your Skyblock world!"
+    amount: 1
+    description: 'Talk to Randy'
+    reward: 10
+    action:
+      action_type: give_item
+      action_material: GOLD_BLOCK
+      material_quantity: 10
     next: all_done
   all_done:
     type: line_completed

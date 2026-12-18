@@ -87,6 +87,7 @@ public class SkyblockSidebar {
 
                 if (currentQuest instanceof QuestlineCompletedQuest) {
                     hudService.setSidebarLine(playerId, QUEST_PROGRESS_INDEX, SidebarLine.BLANK);
+                    hudService.setSidebarLine(playerId, QUEST_REWARD_INDEX, SidebarLine.BLANK);
                     return;
                 }
                 setQuestProgressLine(playerId, currentProgress.getCurrentQuestProgress(), currentQuest.getTargetAmount());
